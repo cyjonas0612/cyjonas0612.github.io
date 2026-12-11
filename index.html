@@ -61,7 +61,7 @@
             -webkit-font-smoothing: antialiased;
         }
 
-        /* --- 主容器（手機滿版、桌機居中質感名片） --- */
+        /* --- 主容器（手機滿版、桌機居中質感版面） --- */
         .container {
             max-width: 640px;
             margin: 0 auto;
@@ -167,7 +167,7 @@
             font-weight: 500;
         }
 
-        /* --- 底部名片快速功能按鈕列（分享 + 存聯絡人） --- */
+        /* --- 底部快速功能按鈕列（分享 + 存聯絡人） --- */
         .quick-actions {
             display: grid;
             grid-template-columns: 1fr 1fr;
@@ -704,7 +704,7 @@
                 </a>
             </div>
 
-            <!-- 名片快速功能（分享名片 + 存入聯絡人） -->
+            <!-- 網站快速功能（分享網站 + 存入聯絡人） -->
             <div class="quick-actions">
                 <button type="button" class="action-btn action-btn-primary" id="btn-share-card">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -714,7 +714,7 @@
                         <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
                         <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
                     </svg>
-                    <span>分享名片</span>
+                    <span>分享網站</span>
                 </button>
                 <button type="button" class="action-btn action-btn-secondary" id="btn-save-vcard">
                     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -811,17 +811,17 @@
             }
         }
 
-        // --- 3. 一鍵分享這張名片（LINE LIFF 優先 → 系統分享 → 複製連結） ---
+        // --- 3. 一鍵分享這個網站（LINE LIFF 優先 → 系統分享 → 複製連結） ---
         async function shareBusinessCard() {
             const speakerYears = document.getElementById('speaker-years')?.textContent || '19+';
             const consultingYears = document.getElementById('consulting-years')?.textContent || '8+';
 
-            // 若在 LINE App 內且支援 shareTargetPicker，送出精美的 Flex Message 名片卡
+            // 若在 LINE App 內且支援 shareTargetPicker，送出精美的 Flex Message 分享卡片
             if (liffReady && typeof liff !== 'undefined' && liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker')) {
                 try {
                     const flexMessage = {
                         type: "flex",
-                        altText: "陳晏綜｜權宇勞基顧問有限公司 電子名片",
+                        altText: "陳晏綜｜權宇勞基顧問有限公司 個人網站",
                         contents: {
                             type: "bubble",
                             size: "kilo",
@@ -875,7 +875,7 @@
                                         height: "sm",
                                         action: {
                                             type: "uri",
-                                            label: "開啟完整電子名片",
+                                            label: "查看完整介紹",
                                             uri: CARD_URL
                                         }
                                     },
@@ -897,7 +897,7 @@
 
                     const res = await liff.shareTargetPicker([flexMessage]);
                     if (res) {
-                        showToast("名片已透過 LINE 分享！");
+                        showToast("網站已透過 LINE 分享！");
                     }
                     return;
                 } catch (err) {
@@ -919,10 +919,10 @@
                 }
             }
 
-            // 桌機或不支援原生分享：複製名片網址
+            // 桌機或不支援原生分享：複製網站網址
             try {
                 await navigator.clipboard.writeText(CARD_URL);
-                showToast("已複製名片網址，可直接貼上分享！");
+                showToast("已複製網站網址，可直接貼上分享！");
             } catch (err) {
                 const tempInput = document.createElement('input');
                 tempInput.value = CARD_URL;
@@ -930,7 +930,7 @@
                 tempInput.select();
                 document.execCommand('copy');
                 document.body.removeChild(tempInput);
-                showToast("已複製名片網址，可直接貼上分享！");
+                showToast("已複製網站網址，可直接貼上分享！");
             }
         }
 
@@ -959,7 +959,7 @@
             document.body.removeChild(link);
             setTimeout(() => URL.revokeObjectURL(url), 1000);
 
-            showToast("已產生名片檔，點擊即可存入聯絡人！");
+            showToast("已產生聯絡人檔案，點擊即可存入聯絡人！");
         }
 
         // --- 5. 捲動浮現動畫 (Intersection Observer) ---
