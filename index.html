@@ -4,70 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>陳晏綜｜權宇勞基顧問有限公司</title>
-    <meta name="description" content="權宇勞基顧問有限公司 陳晏綜經理 - 勞資爭議預防、職業災害風險管理、企業法遵顧問。">
-    
+    <meta name="description" content="權宇勞基顧問有限公司 陳晏綜經理 - 勞資爭議預防、職業災害風險管理、勞動法令制度健檢、企業法遵顧問。">
+    <link rel="canonical" href="https://cyjonas0612.github.io/">
+
+    <!-- Open Graph / LINE / Facebook 分享預覽卡片 -->
+    <meta property="og:type" content="profile">
+    <meta property="og:locale" content="zh_TW">
+    <meta property="og:site_name" content="磊伯勞資充電站｜權宇勞基顧問有限公司">
+    <meta property="og:title" content="陳晏綜｜權宇勞基顧問有限公司 經理 / 資深顧問">
+    <meta property="og:description" content="專精勞動法令與制度健檢、工作規則建制、勞資爭議處理與勞動檢查因應，協助企業降低違法風險、共創勞資雙贏。">
+    <meta property="og:url" content="https://cyjonas0612.github.io/">
+    <meta property="og:image" content="https://cyjonas0612.github.io/profile.jpg">
+    <meta property="og:image:width" content="500">
+    <meta property="og:image:height" content="500">
+    <meta property="og:image:alt" content="陳晏綜經理｜權宇勞基顧問有限公司">
+
+    <!-- Twitter / Threads 預覽卡片 -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="陳晏綜｜權宇勞基顧問有限公司">
+    <meta name="twitter:description" content="權宇勞基顧問有限公司 陳晏綜經理 - 勞動法令制度健檢、勞資爭議處理、勞動檢查因應、企業法遵顧問。">
+    <meta name="twitter:image" content="https://cyjonas0612.github.io/profile.jpg">
+
     <!-- 允許網頁以全螢幕 App 模式運行 -->
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
     <meta name="theme-color" content="#b01f24">
-    
+
     <!-- 引入質感字體 -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-    
+
     <style>
         /* --- 變數系統 --- */
         :root {
             --brand-red: #b01f24;       /* Logo 紅 */
+            --brand-red-dark: #8a1519;
+            --brand-red-soft: rgba(176, 31, 36, 0.06);
             --brand-dark: #1a1a1a;      /* 深黑 */
-            --text-primary: #333333;
-            --text-secondary: #666666;
+            --text-primary: #2d2d2d;
+            --text-secondary: #5e6368;
             --bg-light: #f8f9fa;
+            --border-subtle: #eceef1;
             --white: #ffffff;
-            --shadow-soft: 0 10px 30px rgba(0,0,0,0.05);
+            --shadow-soft: 0 10px 30px rgba(0, 0, 0, 0.06);
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
         body {
-            font-family: 'Noto Sans TC', sans-serif;
-            background-color: #eef1f5;
+            font-family: 'Noto Sans TC', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: #eef1f5;
             color: var(--text-primary);
-            line-height: 1.6;
+            line-height: 1.65;
+            -webkit-font-smoothing: antialiased;
         }
 
-        /* --- 手機版面容器 --- */
+        /* --- 主容器（手機滿版、桌機居中質感名片） --- */
         .container {
-            max-width: 640px; 
+            max-width: 640px;
             margin: 0 auto;
             background-color: var(--white);
             min-height: 100vh;
-            box-shadow: 0 0 40px rgba(0,0,0,0.1);
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.08);
             position: relative;
             overflow-x: hidden;
         }
 
         /* --- Header 背景視覺 --- */
         .header-bg {
-            background: linear-gradient(135deg, var(--brand-red) 0%, #8a1519 100%);
-            height: 180px; 
+            background: linear-gradient(135deg, var(--brand-red) 0%, var(--brand-red-dark) 100%);
+            height: 185px;
             width: 100%;
             position: relative;
             overflow: hidden;
         }
 
-        /* 裝飾性閃電 (背景紋理) */
+        /* 裝飾性紋理與閃電 */
+        .header-bg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.14), transparent 55%);
+            pointer-events: none;
+        }
+
         .bolt-bg {
             position: absolute;
             top: -30px;
             right: -20px;
             font-size: 15rem;
-            color: rgba(255,255,255,0.08);
+            color: rgba(255, 255, 255, 0.08);
             transform: rotate(15deg);
             pointer-events: none;
             font-weight: 900;
+            line-height: 1;
         }
         .bolt-bg::before { content: '⚡'; }
 
@@ -76,20 +108,19 @@
             text-align: center;
             position: relative;
             z-index: 10;
-            padding-bottom: 30px;
-            margin-top: -110px; 
+            padding-bottom: 24px;
+            margin-top: -110px;
         }
 
-        /* 照片區域加大 */
         .avatar-box {
-            width: 220px;  
-            height: 220px; 
-            margin: 0 auto 20px auto;
+            width: 210px;
+            height: 210px;
+            margin: 0 auto 18px auto;
             border-radius: 50%;
-            border: 6px solid var(--white); 
+            border: 6px solid var(--white);
             background-color: #ddd;
             overflow: hidden;
-            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.18);
             position: relative;
         }
 
@@ -97,16 +128,17 @@
             width: 100%;
             height: 100%;
             object-fit: cover;
-            object-position: top; 
+            object-position: top;
+            display: block;
         }
 
         .name-title {
             font-family: 'Noto Serif TC', serif;
-            font-size: 2rem; 
+            font-size: 2rem;
             font-weight: 900;
             color: var(--brand-dark);
             margin-bottom: 8px;
-            letter-spacing: 2px;
+            letter-spacing: 3px;
         }
 
         .company-info {
@@ -115,7 +147,7 @@
             align-items: center;
             flex-wrap: wrap;
             gap: 10px;
-            margin-bottom: 15px;
+            margin-bottom: 20px;
             padding: 0 20px;
         }
 
@@ -124,7 +156,7 @@
             color: var(--white);
             padding: 5px 15px;
             border-radius: 50px;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 500;
             letter-spacing: 1px;
         }
@@ -135,24 +167,89 @@
             font-weight: 500;
         }
 
+        /* --- 底部名片快速功能按鈕列（分享 + 存聯絡人） --- */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            max-width: 460px;
+            margin: 18px auto 0 auto;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 7px;
+            padding: 13px 16px;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.94rem;
+            font-weight: 600;
+            cursor: pointer;
+            border: 1.5px solid transparent;
+            transition: transform 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+        }
+
+        .action-btn svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .action-btn-primary {
+            background-color: var(--brand-red);
+            color: var(--white);
+            box-shadow: 0 4px 12px rgba(176, 31, 36, 0.24);
+        }
+
+        .action-btn-primary:hover {
+            background-color: var(--brand-red-dark);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 16px rgba(176, 31, 36, 0.32);
+        }
+
+        .action-btn-secondary {
+            background-color: var(--white);
+            color: var(--brand-dark);
+            border-color: #d8dce2;
+        }
+
+        .action-btn-secondary:hover {
+            background-color: var(--bg-light);
+            border-color: var(--brand-red);
+            color: var(--brand-red);
+            transform: translateY(-1px);
+        }
+
+        .action-btn:active {
+            transform: scale(0.97);
+        }
+
         /* --- 簡介數據區 --- */
         .stats-grid {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 15px;
-            padding: 0 25px 25px 25px;
+            padding: 4px 25px 28px 25px;
         }
 
         .stat-item {
             background-color: var(--bg-light);
-            padding: 15px;
-            border-radius: 12px;
+            padding: 18px 15px;
+            border-radius: 14px;
             text-align: center;
             border-bottom: 4px solid var(--brand-red);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-soft);
         }
 
         .stat-num {
-            font-size: 1.6rem;
+            font-size: 1.75rem;
             font-weight: 700;
             color: var(--brand-red);
             font-family: 'Noto Serif TC', serif;
@@ -162,20 +259,46 @@
         .stat-label {
             font-size: 0.85rem;
             color: var(--text-secondary);
-            margin-top: 5px;
+            margin-top: 6px;
+            font-weight: 500;
+        }
+
+        /* --- 理念引言 --- */
+        .philosophy-box {
+            background: linear-gradient(180deg, #fafbfc 0%, #f4f6f8 100%);
+            padding: 30px 25px;
+            text-align: center;
+            font-size: 0.98rem;
+            color: #444;
+            line-height: 1.85;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .philosophy-highlight {
+            color: var(--brand-red);
+            font-weight: 700;
+            font-size: 1.1rem;
+            display: block;
+            margin-top: 14px;
+            font-family: 'Noto Serif TC', serif;
         }
 
         /* --- 通用區塊樣式 --- */
         .section {
-            padding: 35px 25px;
-            border-top: 1px solid #eee;
+            padding: 36px 25px;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .philosophy-box + .section {
+            border-top: none;
         }
 
         .section-title {
             font-family: 'Noto Serif TC', serif;
             font-size: 1.3rem;
             color: var(--brand-dark);
-            margin-bottom: 25px;
+            margin-bottom: 22px;
             display: flex;
             align-items: center;
             font-weight: 700;
@@ -184,8 +307,8 @@
         .section-title::before {
             content: '';
             display: block;
-            width: 6px;
-            height: 24px;
+            width: 5px;
+            height: 22px;
             background-color: var(--brand-red);
             margin-right: 12px;
             border-radius: 3px;
@@ -194,153 +317,265 @@
         /* --- 服務項目列表 --- */
         .service-list {
             list-style: none;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
         }
 
         .service-item {
-            margin-bottom: 20px; 
-            padding-left: 30px;
+            padding: 13px 16px 13px 40px;
+            background-color: var(--bg-light);
+            border-radius: 12px;
+            border-left: 3px solid transparent;
             position: relative;
             font-weight: 500;
             color: var(--text-primary);
-            font-size: 1.1rem; 
+            font-size: 1.03rem;
+            transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+        }
+
+        .service-item:hover {
+            border-left-color: var(--brand-red);
+            background-color: #fff6f6;
+            transform: translateX(3px);
         }
 
         .service-item::before {
             content: '⚡';
             position: absolute;
-            left: 0;
-            top: 2px;
+            left: 14px;
+            top: 50%;
+            transform: translateY(-50%);
             color: var(--brand-red);
-            font-size: 1rem;
+            font-size: 0.95rem;
         }
 
         /* --- 標籤雲 (產業與經歷) --- */
         .tag-group {
-            margin-bottom: 25px;
+            margin-bottom: 26px;
         }
-        
+
+        .tag-group:last-child {
+            margin-bottom: 0;
+        }
+
         .tag-group-title {
-            font-size: 0.9rem;
-            color: #888;
+            font-size: 0.88rem;
+            color: #777;
             margin-bottom: 12px;
             font-weight: 700;
             display: block;
+            letter-spacing: 0.5px;
         }
 
         .tag-cloud {
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 9px;
         }
 
         .tag {
-            background-color: #fff;
-            border: 1px solid #e0e0e0;
-            padding: 8px 14px;
-            border-radius: 8px;
+            background-color: var(--white);
+            border: 1px solid #e2e5e9;
+            padding: 7px 13px;
+            border-radius: 9px;
             font-size: 0.9rem;
             color: var(--text-secondary);
-        }
-        
-        .tag.highlight {
-            background-color: rgba(176, 31, 36, 0.05);
-            border-color: rgba(176, 31, 36, 0.3);
-            color: var(--brand-red);
-            font-weight: 500;
+            transition: border-color 0.2s ease, color 0.2s ease;
         }
 
-        /* --- 理念引言 --- */
-        .philosophy-box {
-            background-color: var(--bg-light);
-            padding: 30px 25px;
-            text-align: center;
-            font-size: 1rem;
-            color: #444;
-            line-height: 1.8;
-            border-top: 1px solid #eee;
+        .tag:hover {
+            border-color: #c5cbd3;
+            color: var(--text-primary);
         }
-        
-        .philosophy-highlight {
+
+        .tag.highlight {
+            background-color: var(--brand-red-soft);
+            border-color: rgba(176, 31, 36, 0.28);
             color: var(--brand-red);
-            font-weight: 700;
-            font-size: 1.1rem;
-            display: block;
-            margin-top: 15px;
-            font-family: 'Noto Serif TC', serif;
+            font-weight: 600;
         }
 
         /* --- 底部按鈕區 --- */
         .footer {
-            padding: 40px 25px 60px 25px;
-            background-color: #fff;
+            padding: 38px 25px 54px 25px;
+            background-color: var(--white);
             text-align: center;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .footer-heading {
+            font-family: 'Noto Serif TC', serif;
+            font-size: 1.25rem;
+            margin-bottom: 22px;
+            color: var(--brand-dark);
+            font-weight: 700;
         }
 
         .btn-group {
             display: flex;
             flex-direction: column;
-            gap: 18px;
+            gap: 14px;
         }
 
         .btn {
             display: flex;
             justify-content: center;
             align-items: center;
+            gap: 10px;
             width: 100%;
-            padding: 16px;
+            padding: 15px 18px;
             border-radius: 50px;
             text-decoration: none;
             font-weight: 700;
             text-align: center;
-            transition: transform 0.2s;
-            font-size: 1.05rem;
+            transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+            font-size: 1.02rem;
+        }
+
+        .btn svg {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
         }
 
         .btn-line {
             background-color: #06c755;
             color: white;
-            box-shadow: 0 4px 15px rgba(6, 199, 85, 0.3);
+            box-shadow: 0 5px 16px rgba(6, 199, 85, 0.28);
+        }
+
+        .btn-line:hover {
+            box-shadow: 0 8px 22px rgba(6, 199, 85, 0.38);
         }
 
         .btn-fb {
             background-color: #1877f2;
             color: white;
-            box-shadow: 0 4px 15px rgba(24, 119, 242, 0.3);
-        }
-        
-        .btn-threads {
-            background-color: black;
-            color: white ;
-            border: 2px solid #eee;
+            box-shadow: 0 5px 16px rgba(24, 119, 242, 0.26);
         }
 
-        .btn:active { transform: scale(0.98); }
+        .btn-fb:hover {
+            box-shadow: 0 8px 22px rgba(24, 119, 242, 0.36);
+        }
+
+        .btn-threads {
+            background-color: #111111;
+            color: white;
+            box-shadow: 0 5px 16px rgba(0, 0, 0, 0.16);
+        }
+
+        .btn-threads:hover {
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.26);
+        }
 
         .copyright {
-            margin-top: 40px;
+            margin-top: 38px;
             font-size: 0.8rem;
-            color: #ccc;
+            color: #9aa0a6;
+            line-height: 1.7;
+        }
+
+        /* --- Toast 浮動提示 --- */
+        .toast {
+            position: fixed;
+            left: 50%;
+            bottom: 28px;
+            transform: translateX(-50%) translateY(20px);
+            background-color: rgba(26, 26, 26, 0.92);
+            color: #ffffff;
+            padding: 11px 20px;
+            border-radius: 999px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease, transform 0.25s ease;
+            z-index: 999;
+            max-width: 90vw;
+            text-align: center;
+        }
+
+        .toast.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
         }
 
         /* =========================================
            捲動動畫特效 (Scroll Reveal CSS)
            ========================================= */
         .reveal {
-            opacity: 0; /* 預設完全透明 */
-            transform: translateY(40px); /* 預設往下偏移 40px */
-            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94); /* 動畫速度與曲線 */
+            opacity: 0;
+            transform: translateY(32px);
+            transition: opacity 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94), transform 0.75s cubic-bezier(0.25, 0.46, 0.45, 0.94);
         }
 
         .reveal.active {
-            opacity: 1; /* 恢復不透明 */
-            transform: translateY(0); /* 回到原本位置 */
+            opacity: 1;
+            transform: translateY(0);
         }
-        
-        /* 設定不同的延遲時間，讓元素有接連出現的層次感 */
-        .delay-1 { transition-delay: 0.1s; }
-        .delay-2 { transition-delay: 0.2s; }
-        .delay-3 { transition-delay: 0.3s; }
 
+        .delay-1 { transition-delay: 0.08s; }
+        .delay-2 { transition-delay: 0.16s; }
+        .delay-3 { transition-delay: 0.24s; }
+
+        /* =========================================
+           電腦版 / 平板瀏覽優化
+           ========================================= */
+        @media (min-width: 720px) {
+            body {
+                background: radial-gradient(circle at top left, #f5e9ea 0%, #edf0f5 45%, #e5e9f0 100%);
+                padding: 44px 24px 64px 24px;
+            }
+
+            .container {
+                max-width: 720px;
+                min-height: auto;
+                border-radius: 24px;
+                overflow: hidden;
+                box-shadow: 0 24px 64px rgba(26, 26, 26, 0.12);
+            }
+
+            .header-bg {
+                height: 200px;
+            }
+
+            .section,
+            .philosophy-box,
+            .footer {
+                padding-left: 44px;
+                padding-right: 44px;
+            }
+
+            .stats-grid {
+                padding-left: 44px;
+                padding-right: 44px;
+                gap: 20px;
+            }
+
+            .service-list {
+                grid-template-columns: 1fr 1fr;
+                gap: 14px;
+            }
+
+            .service-item:last-child:nth-child(odd) {
+                grid-column: 1 / -1;
+            }
+
+            .btn-group {
+                max-width: 460px;
+                margin: 0 auto;
+            }
+        }
     </style>
 </head>
 <body>
@@ -351,15 +586,14 @@
             <div class="bolt-bg"></div>
         </div>
 
-        <!-- 個人簡歷核心 (加入 reveal 類別，一進網頁就會滑出) -->
+        <!-- 個人簡歷核心 -->
         <div class="profile-card reveal active">
             <div class="avatar-box">
-                <!-- 【重要】請確認您的照片檔名為 profile.jpg 並放在同一層資料夾 -->
                 <img src="profile.jpg" alt="陳晏綜經理" class="avatar-img">
             </div>
-            
+
             <h1 class="name-title">陳晏綜</h1>
-            
+
             <div class="company-info">
                 <span class="company-name">權宇勞基顧問有限公司</span>
                 <span class="job-badge">經理 / 資深顧問</span>
@@ -369,11 +603,11 @@
         <!-- 亮點數據 -->
         <div class="stats-grid">
             <div class="stat-item reveal delay-1">
-                <div class="stat-num">15+</div>
+                <div class="stat-num" id="speaker-years">19+</div>
                 <div class="stat-label">講師經驗 (年)</div>
             </div>
             <div class="stat-item reveal delay-2">
-                <div class="stat-num" id="consulting-years">7+</div>
+                <div class="stat-num" id="consulting-years">8+</div>
                 <div class="stat-label">顧問執業 (年)</div>
             </div>
         </div>
@@ -399,7 +633,7 @@
         <!-- 資歷與客戶 -->
         <section class="section">
             <h2 class="section-title reveal">資歷與服務經驗</h2>
-            
+
             <div class="tag-group reveal">
                 <span class="tag-group-title">專業資格與歷練</span>
                 <div class="tag-cloud">
@@ -441,99 +675,324 @@
                     <span class="tag">居家照服業</span>
                     <span class="tag">餐飲零售業</span>
                     <span class="tag">室內設計</span>
-                    <span class="tag highlight">服務中事業單位70間以上 </span>
+                    <span class="tag highlight">服務中事業單位70間以上</span>
                 </div>
             </div>
         </section>
 
         <!-- 底部聯絡區 -->
         <footer class="footer reveal">
-            <h3 style="font-size:1.2rem; margin-bottom:25px; color:#333; font-weight:700;">立即預約諮詢</h3>
+            <h3 class="footer-heading">立即預約諮詢</h3>
             <div class="btn-group">
-                <!-- 請修改以下連結 -->
-                <a href="https://lin.ee/p9fFjdA" class="btn btn-line" target="_blank">LINE@ 加好友</a>
-                <a href="https://www.facebook.com/lrstation56" class="btn btn-fb" target="_blank">磊伯勞資充電站 FB</a>
-                <a href="https://www.threads.com/@lr.station" class="btn btn-threads">磊伯勞資充電站 threads</a>
+                <a href="https://lin.ee/p9fFjdA" class="btn btn-line" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
+                    </svg>
+                    <span>LINE@ 加好友</span>
+                </a>
+                <a href="https://www.facebook.com/lrstation56" class="btn btn-fb" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                    </svg>
+                    <span>磊伯勞資充電站 FB</span>
+                </a>
+                <a href="https://www.threads.com/@lr.station" class="btn btn-threads" target="_blank" rel="noopener noreferrer">
+                    <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/>
+                    </svg>
+                    <span>磊伯勞資充電站 Threads</span>
+                </a>
             </div>
-            
+
+            <!-- 名片快速功能（分享名片 + 存入聯絡人） -->
+            <div class="quick-actions">
+                <button type="button" class="action-btn action-btn-primary" id="btn-share-card">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="18" cy="5" r="3"></circle>
+                        <circle cx="6" cy="12" r="3"></circle>
+                        <circle cx="18" cy="19" r="3"></circle>
+                        <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
+                        <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
+                    </svg>
+                    <span>分享名片</span>
+                </button>
+                <button type="button" class="action-btn action-btn-secondary" id="btn-save-vcard">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="9" cy="7" r="4"></circle>
+                        <line x1="19" y1="8" x2="19" y2="14"></line>
+                        <line x1="22" y1="11" x2="16" y2="11"></line>
+                    </svg>
+                    <span>存入聯絡人</span>
+                </button>
+            </div>
+
             <div class="copyright">
-                © 2026 磊伯勞資充電站｜權宇勞基顧問有限公司<br>
+                © <span id="copyright-year">2026</span> 磊伯勞資充電站｜權宇勞基顧問有限公司<br>
                 All Rights Reserved.
             </div>
         </footer>
-
     </div>
+
+    <!-- Toast 通知元件 -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <!-- 1. 引入 LINE LIFF SDK -->
     <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
 
-    <!-- 2. 加入 各種互動腳本 -->
+    <!-- 2. 互動與自動計算腳本 -->
     <script>
-        // --- 1. 計算年資函數 ---
-        function calculateConsultingYears() {
-            const startDate = new Date('2018-03-15');
+        const CARD_URL = "https://cyjonas0612.github.io/";
+        const LINE_URL = "https://lin.ee/p9fFjdA";
+        const PROFILE_IMG_URL = "https://cyjonas0612.github.io/profile.jpg";
+        let liffReady = false;
+        let toastTimer = null;
+
+        // --- 0. 顯示輕量提示訊息 ---
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 2600);
+        }
+
+        // --- 1. 通用年資計算函數（精準比對月日，輸出 "年+"） ---
+        function calculateYearsSince(startDateStr) {
+            const [y, m, d] = startDateStr.split('-').map(Number);
             const today = new Date();
-            let years = today.getFullYear() - startDate.getFullYear();
-            
-            if (today.getMonth() < startDate.getMonth() || 
-               (today.getMonth() === startDate.getMonth() && today.getDate() < startDate.getDate())) {
+            let years = today.getFullYear() - y;
+
+            if (
+                today.getMonth() + 1 < m ||
+                (today.getMonth() + 1 === m && today.getDate() < d)
+            ) {
                 years--;
             }
-            
-            const element = document.getElementById('consulting-years');
-            if (element) {
-                element.innerText = years + '+';
+            return Math.max(0, years);
+        }
+
+        function updateDynamicNumbers() {
+            // 講師經驗：自民國 96/5/26（西元 2007-05-26）起算
+            const speakerEl = document.getElementById('speaker-years');
+            if (speakerEl) {
+                speakerEl.textContent = calculateYearsSince('2007-05-26') + '+';
+            }
+
+            // 顧問執業：自 2018-03-15 起算
+            const consultingEl = document.getElementById('consulting-years');
+            if (consultingEl) {
+                consultingEl.textContent = calculateYearsSince('2018-03-15') + '+';
+            }
+
+            // 版權年份自動同步
+            const yearEl = document.getElementById('copyright-year');
+            if (yearEl) {
+                yearEl.textContent = Math.max(2026, new Date().getFullYear());
             }
         }
-        
+
         // --- 2. LIFF 初始化函數 ---
-          async function initializeLiff() {
-            const liffId = "2009266406-AIRzbqhE"; 
-            
-            if (liffId === "YOUR_LIFF_ID" || !liffId) {
-                console.warn("⚠️ 尚未設定真實的 LIFF ID。");
-                return; 
+        async function initializeLiff() {
+            const liffId = "2009266406-AIRzbqhE";
+            if (typeof liff === 'undefined' || !liffId || liffId === "YOUR_LIFF_ID") {
+                return;
             }
-       
+
             try {
                 await liff.init({ liffId: liffId });
+                liffReady = true;
                 console.log("LIFF 初始化成功");
             } catch (err) {
                 console.error("LIFF 初始化失敗", err);
             }
         }
 
-        // --- 3. 捲動浮現動畫 (Intersection Observer) ---
+        // --- 3. 一鍵分享這張名片（LINE LIFF 優先 → 系統分享 → 複製連結） ---
+        async function shareBusinessCard() {
+            const speakerYears = document.getElementById('speaker-years')?.textContent || '19+';
+            const consultingYears = document.getElementById('consulting-years')?.textContent || '8+';
+
+            // 若在 LINE App 內且支援 shareTargetPicker，送出精美的 Flex Message 名片卡
+            if (liffReady && typeof liff !== 'undefined' && liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker')) {
+                try {
+                    const flexMessage = {
+                        type: "flex",
+                        altText: "陳晏綜｜權宇勞基顧問有限公司 電子名片",
+                        contents: {
+                            type: "bubble",
+                            size: "kilo",
+                            hero: {
+                                type: "image",
+                                url: PROFILE_IMG_URL,
+                                size: "full",
+                                aspectRatio: "1:1",
+                                aspectMode: "cover",
+                                action: { type: "uri", uri: CARD_URL }
+                            },
+                            body: {
+                                type: "box",
+                                layout: "vertical",
+                                spacing: "sm",
+                                contents: [
+                                    {
+                                        type: "text",
+                                        text: "陳晏綜",
+                                        weight: "bold",
+                                        size: "xl",
+                                        color: "#1a1a1a"
+                                    },
+                                    {
+                                        type: "text",
+                                        text: "權宇勞基顧問有限公司｜經理 / 資深顧問",
+                                        size: "sm",
+                                        color: "#b01f24",
+                                        weight: "bold",
+                                        wrap: true
+                                    },
+                                    {
+                                        type: "text",
+                                        text: `講師經驗 ${speakerYears} 年・顧問執業 ${consultingYears} 年\n專精勞動法令制度健檢、勞資爭議處理與勞動檢查因應。`,
+                                        size: "xs",
+                                        color: "#555555",
+                                        wrap: true,
+                                        margin: "md"
+                                    }
+                                ]
+                            },
+                            footer: {
+                                type: "box",
+                                layout: "vertical",
+                                spacing: "sm",
+                                contents: [
+                                    {
+                                        type: "button",
+                                        style: "primary",
+                                        color: "#b01f24",
+                                        height: "sm",
+                                        action: {
+                                            type: "uri",
+                                            label: "開啟完整電子名片",
+                                            uri: CARD_URL
+                                        }
+                                    },
+                                    {
+                                        type: "button",
+                                        style: "primary",
+                                        color: "#06c755",
+                                        height: "sm",
+                                        action: {
+                                            type: "uri",
+                                            label: "LINE@ 預約諮詢",
+                                            uri: LINE_URL
+                                        }
+                                    }
+                                ]
+                            }
+                        }
+                    };
+
+                    const res = await liff.shareTargetPicker([flexMessage]);
+                    if (res) {
+                        showToast("名片已透過 LINE 分享！");
+                    }
+                    return;
+                } catch (err) {
+                    console.warn("LIFF shareTargetPicker 無法使用，改用系統分享：", err);
+                }
+            }
+
+            // 一般手機瀏覽器：呼叫原生分享選單
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: "陳晏綜｜權宇勞基顧問有限公司",
+                        text: "權宇勞基顧問有限公司 陳晏綜經理｜勞動法令制度健檢、勞資爭議處理、企業法遵顧問",
+                        url: CARD_URL
+                    });
+                    return;
+                } catch (err) {
+                    if (err && err.name === 'AbortError') return;
+                }
+            }
+
+            // 桌機或不支援原生分享：複製名片網址
+            try {
+                await navigator.clipboard.writeText(CARD_URL);
+                showToast("已複製名片網址，可直接貼上分享！");
+            } catch (err) {
+                const tempInput = document.createElement('input');
+                tempInput.value = CARD_URL;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand('copy');
+                document.body.removeChild(tempInput);
+                showToast("已複製名片網址，可直接貼上分享！");
+            }
+        }
+
+        // --- 4. 一鍵存入手機聯絡人（vCard，不含手機號碼） ---
+        function downloadVCard() {
+            const vCardLines = [
+                "BEGIN:VCARD",
+                "VERSION:3.0",
+                "N;CHARSET=UTF-8:陳;晏綜;;;",
+                "FN;CHARSET=UTF-8:陳晏綜",
+                "ORG;CHARSET=UTF-8:權宇勞基顧問有限公司",
+                "TITLE;CHARSET=UTF-8:經理 / 資深顧問",
+                "URL;TYPE=WORK:" + CARD_URL,
+                "URL;TYPE=LINE:" + LINE_URL,
+                "NOTE;CHARSET=UTF-8:磊伯勞資充電站｜LINE@: https://lin.ee/p9fFjdA ｜FB: https://www.facebook.com/lrstation56 ｜Threads: https://www.threads.com/@lr.station",
+                "END:VCARD"
+            ];
+
+            const blob = new Blob([vCardLines.join("\r\n")], { type: "text/vcard;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "陳晏綜_權宇勞基顧問.vcf";
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+
+            showToast("已產生名片檔，點擊即可存入聯絡人！");
+        }
+
+        // --- 5. 捲動浮現動畫 (Intersection Observer) ---
         function initScrollAnimations() {
-            // 設定監視器，當元素進入畫面 10% 時就觸發
             const observerOptions = {
                 root: null,
                 rootMargin: '0px',
                 threshold: 0.1
             };
 
-            const observer = new IntersectionObserver((entries, observer) => {
+            const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
-                    // 如果監視的區塊進入了畫面
                     if (entry.isIntersecting) {
-                        // 加上 active 類別，CSS 的動畫就會啟動
                         entry.target.classList.add('active');
-                        // 動畫播完一次後就不再重複監視
-                        observer.unobserve(entry.target);
+                        obs.unobserve(entry.target);
                     }
                 });
             }, observerOptions);
 
-            // 找出網頁裡所有帶有 'reveal' 類別的元素，讓監視器開始盯著它們
-            const revealElements = document.querySelectorAll('.reveal');
-            revealElements.forEach(el => observer.observe(el));
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
         }
 
-        // --- 4. 網頁載入時立刻執行所有腳本 ---
+        // --- 6. 網頁載入初始化 ---
         document.addEventListener("DOMContentLoaded", () => {
-            calculateConsultingYears();
+            updateDynamicNumbers();
             initScrollAnimations();
             initializeLiff();
+
+            const shareBtn = document.getElementById('btn-share-card');
+            if (shareBtn) shareBtn.addEventListener('click', shareBusinessCard);
+
+            const vcardBtn = document.getElementById('btn-save-vcard');
+            if (vcardBtn) vcardBtn.addEventListener('click', downloadVCard);
         });
     </script>
 </body>
