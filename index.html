@@ -478,17 +478,10 @@
 
         .hero-desc {
             max-width: 560px;
-            font-size: 1.03rem;
+            font-size: 1.05rem;
             color: var(--text-on-dark-muted);
-            line-height: 1.9;
-            margin-bottom: 36px;
-        }
-
-        .hero-cta-group {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 14px;
+            line-height: 1.95;
+            margin-bottom: 0;
         }
 
         /* 按鈕系統 */
@@ -625,34 +618,41 @@
             bottom: 0;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 12px;
-            padding: 36px 20px 18px;
-            background: linear-gradient(180deg, rgba(16, 18, 20, 0) 0%, rgba(16, 18, 20, 0.78) 42%, rgba(16, 18, 20, 0.94) 100%);
+            justify-content: center;
+            padding: 40px 16px 16px;
+            background: linear-gradient(180deg, rgba(16, 18, 20, 0) 0%, rgba(16, 18, 20, 0.78) 44%, rgba(16, 18, 20, 0.94) 100%);
         }
 
-        .portrait-caption-title {
-            font-family: 'Noto Serif TC', serif;
-            font-size: 0.98rem;
-            font-weight: 700;
-            color: #ffffff;
-            letter-spacing: 0.06em;
-        }
-
-        .portrait-caption-sub {
-            font-size: 0.78rem;
-            color: #d4dce6;
-            margin-top: 2px;
+        .portrait-caption-bar {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 7px 14px 7px 8px;
+            border-radius: 8px;
+            background-color: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            max-width: 100%;
         }
 
         .portrait-caption-mark {
             font-size: 0.74rem;
             font-weight: 700;
-            letter-spacing: 0.1em;
+            letter-spacing: 0.08em;
             color: #ffffff;
             background-color: var(--brand-red);
-            padding: 5px 10px;
-            border-radius: 6px;
+            padding: 4px 9px;
+            border-radius: 5px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .portrait-caption-sub {
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: #eef2f6;
+            letter-spacing: 0.04em;
             white-space: nowrap;
         }
 
@@ -778,17 +778,29 @@
 
         .philosophy-quote {
             font-family: 'Noto Serif TC', serif;
-            font-size: clamp(1.38rem, 2.25vw, 1.9rem);
+            font-size: clamp(1.36rem, 2.25vw, 1.92rem);
             font-weight: 700;
-            line-height: 1.6;
+            line-height: 1.55;
             color: var(--text-primary);
-            letter-spacing: 0.03em;
-            margin-bottom: 22px;
+            letter-spacing: 0.04em;
+            margin-bottom: 26px;
+            width: fit-content;
+            max-width: 100%;
         }
 
-        .philosophy-quote em {
+        .philosophy-quote .quote-lead {
+            display: block;
+        }
+
+        .philosophy-quote .quote-highlight {
+            display: block;
             font-style: normal;
+            font-weight: 900;
+            font-size: clamp(1.62rem, 2.75vw, 2.38rem);
             color: var(--brand-red);
+            letter-spacing: 0.08em;
+            margin-top: 8px;
+            text-align: right;
         }
 
         .philosophy-body {
@@ -1587,11 +1599,29 @@
             }
 
             .portrait-stage {
-                max-width: 270px;
+                max-width: 278px;
             }
 
             .portrait-img-wrap {
                 aspect-ratio: 4 / 5;
+            }
+
+            .portrait-caption {
+                padding: 32px 10px 12px;
+            }
+
+            .portrait-caption-bar {
+                gap: 7px;
+                padding: 5px 10px 5px 6px;
+            }
+
+            .portrait-caption-mark {
+                font-size: 0.68rem;
+                padding: 3px 7px;
+            }
+
+            .portrait-caption-sub {
+                font-size: 0.72rem;
             }
 
             .hero-copy {
@@ -1605,10 +1635,6 @@
             .hero-desc {
                 margin-left: auto;
                 margin-right: auto;
-            }
-
-            .hero-cta-group {
-                justify-content: center;
             }
 
             .philosophy-layout {
@@ -1675,6 +1701,15 @@
 
             .hero-role span {
                 white-space: nowrap;
+            }
+
+            .philosophy-quote {
+                width: 100%;
+            }
+
+            .philosophy-quote .quote-highlight {
+                text-align: left;
+                margin-top: 6px;
             }
 
             .section {
@@ -1858,35 +1893,8 @@
                     <h1 class="hero-name">陳晏綜</h1>
                     <p class="hero-tagline">企業勞動法令實務與風險管理顧問</p>
                     <p class="hero-desc">
-                        擅長以勞動法令結合企業管理實務，協助事業單位從日常制度開始降低違法風險、減少勞資爭議，並有效降低溝通與管理成本，讓企業專注成長無後顧之憂。
+                        擅長以勞動法令結合企業管理實務，協助公司行號從日常制度開始降低違法風險、減少勞資爭議，並有效降低溝通與管理成本，讓企業專注成長無後顧之憂。
                     </p>
-                    <div class="hero-cta-group">
-                        <a href="https://lin.ee/p9fFjdA" class="btn btn-primary-red" target="_blank" rel="noopener noreferrer">
-                            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                                <path d="M19.365 9.863c.349 0 .63.285.63.631 0 .345-.281.63-.63.63H17.61v1.125h1.755c.349 0 .63.283.63.63 0 .344-.281.629-.63.629h-2.386c-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63h2.386c.346 0 .627.285.627.63 0 .349-.281.63-.63.63H17.61v1.125h1.755zm-3.855 3.016c0 .27-.174.51-.432.596-.064.021-.133.031-.199.031-.211 0-.391-.09-.51-.25l-2.443-3.317v2.94c0 .344-.279.629-.631.629-.346 0-.626-.285-.626-.629V8.108c0-.27.173-.51.43-.595.06-.023.136-.033.194-.033.195 0 .375.104.495.254l2.462 3.33V8.108c0-.345.282-.63.63-.63.345 0 .63.285.63.63v4.771zm-5.741 0c0 .344-.282.629-.631.629-.345 0-.627-.285-.627-.629V8.108c0-.345.282-.63.63-.63.346 0 .628.285.628.63v4.771zm-2.466.629H4.917c-.345 0-.63-.285-.63-.629V8.108c0-.345.285-.63.63-.63.348 0 .63.285.63.63v4.141h1.756c.348 0 .629.283.629.63 0 .344-.282.629-.629.629M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314"/>
-                            </svg>
-                            <span>LINE@ 預約諮詢</span>
-                        </a>
-                        <button type="button" class="btn btn-dark-outline js-save-vcard">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"></path>
-                                <circle cx="9" cy="7" r="4"></circle>
-                                <line x1="19" y1="8" x2="19" y2="14"></line>
-                                <line x1="22" y1="11" x2="16" y2="11"></line>
-                            </svg>
-                            <span>存入聯絡人</span>
-                        </button>
-                        <button type="button" class="btn btn-dark-ghost js-share-card">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                                <circle cx="18" cy="5" r="3"></circle>
-                                <circle cx="6" cy="12" r="3"></circle>
-                                <circle cx="18" cy="19" r="3"></circle>
-                                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line>
-                                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line>
-                            </svg>
-                            <span>分享網站</span>
-                        </button>
-                    </div>
                 </div>
 
                 <div class="hero-portrait-col reveal active delay-1">
@@ -1896,11 +1904,10 @@
                                 <img src="profile-portrait.jpg" alt="陳晏綜經理｜權宇勞基顧問有限公司" class="portrait-img" width="682" height="1024">
                             </div>
                             <div class="portrait-caption">
-                                <div>
-                                    <div class="portrait-caption-title">磊伯勞資充電站</div>
-                                    <div class="portrait-caption-sub">勞動法令普及 × 企業法遵實務</div>
+                                <div class="portrait-caption-bar">
+                                    <span class="portrait-caption-mark">資深顧問</span>
+                                    <span class="portrait-caption-sub">勞動法令普及 × 企業法遵實務</span>
                                 </div>
-                                <span class="portrait-caption-mark">資深顧問</span>
                             </div>
                         </div>
                     </div>
@@ -1938,7 +1945,7 @@
                             <span class="kpi-unit">間</span>
                         </div>
                         <div class="kpi-meta">
-                            <div class="kpi-label">服務中事業單位</div>
+                            <div class="kpi-label">服務中公司行號</div>
                             <div class="kpi-note">橫跨營造、製造、醫美、餐飲零售等產業</div>
                         </div>
                     </div>
@@ -1960,7 +1967,8 @@
 
                     <div class="philosophy-quote-box reveal delay-1">
                         <blockquote class="philosophy-quote">
-                            「推廣勞動法令普及、增加企業法遵意識、<em>共創勞資雙贏！</em>」
+                            <span class="quote-lead">「推廣勞動法令普及、增加企業法遵意識、</span>
+                            <em class="quote-highlight">共創勞資雙贏！」</em>
                         </blockquote>
                         <p class="philosophy-body">
                             多數勞資爭議並非出於惡意，而是源自制度模糊與日常管理疏漏。我擅長將生硬的勞動法規轉化為企業落實得了的管理規則與溝通語言，從源頭做好制度健檢與風險預防，協助企業穩健合規、降低管理摩擦成本。
@@ -2079,7 +2087,7 @@
                             </span>
                         </div>
                         <h3 class="service-title">勞動法令與實務講座課程</h3>
-                        <p class="service-desc">結合真實案例與最新修法動態，為企業主管、人資部門與工會公協會打造聽得懂、即學即用的實戰課程。</p>
+                        <p class="service-desc">結合真實案例與最新修法動態，為企業老闆與人資主管打造聽得懂、即學即用的實戰課程。</p>
                     </article>
                 </div>
             </div>
@@ -2094,7 +2102,7 @@
                         <h2 class="section-heading">資歷與服務經驗</h2>
                     </div>
                     <p class="section-header-note">
-                        結合跨產業企業輔導、商會領導歷練與多年實務講台經驗，熟悉不同規模事業單位的經營現場。
+                        結合跨產業企業輔導、商會領導歷練與多年實務講台經驗，熟悉不同規模公司行號的經營現場。
                     </p>
                 </div>
 
@@ -2102,14 +2110,13 @@
                 <div class="cred-module reveal">
                     <div class="cred-module-head">
                         <h3 class="cred-module-title">專業資格與歷練</h3>
-                        <span class="cred-module-count">06 ITEMS</span>
                     </div>
                     <div class="qual-grid">
-                        <div class="qual-card featured">
+                        <div class="qual-card">
                             <span class="qual-dot" aria-hidden="true"></span>
                             <div class="qual-title">BNI 震道分會第一、二屆主席</div>
                         </div>
-                        <div class="qual-card featured">
+                        <div class="qual-card">
                             <span class="qual-dot" aria-hidden="true"></span>
                             <div class="qual-title">美國 FLMI 壽險管理師</div>
                         </div>
@@ -2136,7 +2143,6 @@
                 <div class="cred-module reveal">
                     <div class="cred-module-head">
                         <h3 class="cred-module-title">服務產業經驗</h3>
-                        <span class="cred-module-count">CROSS-INDUSTRY</span>
                     </div>
                     <div class="industry-grid">
                         <div class="industry-tile">
@@ -2206,7 +2212,7 @@
                         </div>
                         <div class="industry-tile industry-tile-highlight">
                             <span class="industry-highlight-num">70 間以上</span>
-                            <span class="industry-highlight-label">服務中事業單位</span>
+                            <span class="industry-highlight-label">服務中公司行號</span>
                         </div>
                     </div>
                 </div>
@@ -2215,7 +2221,6 @@
                 <div class="cred-module reveal">
                     <div class="cred-module-head">
                         <h3 class="cred-module-title">重要授課經歷</h3>
-                        <span class="cred-module-count">13 ORGANIZATIONS</span>
                     </div>
                     <div class="lecture-columns">
                         <div class="lecture-group">
