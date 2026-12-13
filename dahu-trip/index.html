@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>商會「大湖採草莓一日遊」初步規劃提案（兩版呈核）</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --surface: #ffffff;
+      --subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-soft: #eef2f6;
+      --ink: #0f172a;
+      --body: #334155;
+      --muted: #64748b;
+      --p1: #be123c;
+      --p1-dark: #9f1239;
+      --p1-soft: #fff1f2;
+      --p1-border: #fecdd3;
+      --p2: #0f766e;
+      --p2-dark: #115e59;
+      --p2-soft: #f0fdfa;
+      --p2-border: #99f6e4;
+      --ok-bg: #f0fdf4;
+      --ok-border: #bbf7d0;
+      --ok-ink: #15803d;
+      --warn-bg: #fffbeb;
+      --warn-border: #fde68a;
+      --warn-ink: #b45309;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, "PingFang TC", "Microsoft JhengHei", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 24px 16px 40px;
+    }
+
+    /* Top bar */
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      letter-spacing: 0.6px;
+    }
+    .page-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .seg {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 3px;
+      gap: 2px;
+    }
+    .seg button {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 11px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .seg button.active {
+      background: var(--ink);
+      color: #ffffff;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+    }
+    .btn:hover { background: var(--subtle); border-color: #cbd5e1; }
+    .btn-primary {
+      background: var(--p1);
+      border-color: var(--p1);
+      color: #ffffff;
+    }
+    .btn-primary:hover { background: var(--p1-dark); border-color: var(--p1-dark); }
+
+    /* Downloads bar */
+    .downloads {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      font-size: 12.5px;
+    }
+    .downloads-label {
+      color: var(--muted);
+      font-weight: 600;
+    }
+    .downloads-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Shared header summary */
+    .shared-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      margin-bottom: 20px;
+    }
+    .shared-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 12.5px;
+    }
+    .shared-top strong { color: var(--ink); }
+    .shared-top span { color: var(--muted); }
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .meta-box {
+      background: var(--subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .meta-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .meta-val { font-size: 14px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .meta-sub { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+
+    /* Proposals grid */
+    .proposals-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+      align-items: start;
+      margin-bottom: 20px;
+    }
+    .proposals-grid.single {
+      grid-template-columns: minmax(0, 780px);
+      justify-content: center;
+    }
+    .hidden { display: none !important; }
+
+    .card {
+      background: var(--surface);
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(15, 23, 42, 0.05);
+    }
+    .card.p1 { border: 2px solid var(--p1); }
+
+    .banner {
+      padding: 22px 24px 18px;
+      color: #ffffff;
+    }
+    .banner.p1 { background: linear-gradient(135deg, #9f1239 0%, #be123c 55%, #e11d48 100%); }
+    .banner.p2 { background: linear-gradient(135deg, #115e59 0%, #0f766e 55%, #0d9488 100%); }
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.2);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .date-tag { font-size: 12px; opacity: 0.9; }
+    .card-title { font-size: 21px; font-weight: 800; line-height: 1.3; }
+    .card-sub { font-size: 13px; opacity: 0.92; margin-top: 5px; }
+    .tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+    .tag {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .card-body { padding: 20px 24px 22px; }
+    .sec-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--muted);
+      letter-spacing: 0.8px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-title::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+    .timeline { display: flex; flex-direction: column; gap: 13px; margin-bottom: 18px; }
+    .step { display: flex; gap: 14px; align-items: flex-start; }
+    .time-pill {
+      width: 96px;
+      flex-shrink: 0;
+      text-align: center;
+      padding: 6px 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.35;
+    }
+    .time-pill.p1 { background: var(--p1-soft); color: var(--p1); border: 1px solid var(--p1-border); }
+    .time-pill.p2 { background: var(--p2-soft); color: var(--p2); border: 1px solid var(--p2-border); }
+    .time-pill.rain { background: var(--warn-bg); color: var(--warn-ink); border: 1px solid var(--warn-border); }
+    .step-main {
+      flex: 1;
+      padding-bottom: 11px;
+      border-bottom: 1px dashed var(--border);
+    }
+    .step:last-child .step-main { border-bottom: none; padding-bottom: 0; }
+    .step-head { font-size: 14.5px; font-weight: 700; color: var(--ink); }
+    .step-place { font-size: 12px; color: var(--muted); margin: 2px 0 5px; }
+    .step-list { padding-left: 16px; font-size: 12.5px; color: var(--body); }
+    .step-list li { margin-bottom: 2px; }
+
+    .budget-box {
+      background: var(--subtle);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+    }
+    .budget-head { font-size: 12.5px; font-weight: 700; color: var(--ink); margin-bottom: 8px; }
+    .budget-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .budget-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 9px 10px;
+    }
+    .bi-label { font-size: 11.5px; color: var(--muted); font-weight: 600; }
+    .bi-val { font-size: 13px; font-weight: 700; color: var(--ink); margin-top: 2px; }
+    .bi-val.ok { color: var(--ok-ink); }
+    .bi-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .eval-card { border-radius: 10px; padding: 11px 13px; font-size: 12px; line-height: 1.6; }
+    .eval-pro { background: var(--ok-bg); border: 1px solid var(--ok-border); }
+    .eval-pro h4 { color: var(--ok-ink); font-size: 12.5px; margin-bottom: 4px; }
+    .eval-con { background: var(--warn-bg); border: 1px solid var(--warn-border); }
+    .eval-con h4 { color: var(--warn-ink); font-size: 12.5px; margin-bottom: 4px; }
+    .eval-card ul { padding-left: 15px; color: var(--body); }
+
+    /* Comparison footer */
+    .footer-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      font-size: 12.5px;
+    }
+    .footer-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+      border-bottom: 1px solid var(--border-soft);
+    }
+    .table-wrap { overflow-x: auto; margin-bottom: 12px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; min-width: 540px; }
+    th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--border-soft); }
+    th { color: var(--muted); font-weight: 600; }
+    th.p1-col { color: var(--p1); font-weight: 700; }
+    td.label-col { color: var(--muted); white-space: nowrap; }
+    .note-box {
+      background: var(--subtle);
+      border: 1px solid var(--border-soft);
+      border-radius: 10px;
+      padding: 10px 13px;
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .note-box strong { color: var(--ink); }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.25);
+      z-index: 99;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 960px) {
+      .proposals-grid { grid-template-columns: 1fr; }
+      .meta-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .budget-grid, .eval-grid { grid-template-columns: 1fr; }
+      .step { flex-direction: column; gap: 6px; }
+      .time-pill { width: auto; display: inline-block; padding: 4px 10px; }
+      .banner, .card-body { padding-left: 16px; padding-right: 16px; }
+    }
+
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff; }
+      .container { max-width: 100%; padding: 0; }
+      .proposals-grid { display: block !important; }
+      .card {
+        page-break-after: always;
+        break-after: page;
+        box-shadow: none;
+        margin-bottom: 0;
+      }
+      .card:last-of-type { page-break-after: auto; break-after: auto; }
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Top bar -->
+    <header class="topbar no-print">
+      <div>
+        <div class="eyebrow">呈核用初步規劃提案 ・ 2027/01/10（日）</div>
+        <h1 class="page-title">商會「大湖採草莓一日遊」兩版行程規劃</h1>
+      </div>
+      <div class="controls">
+        <div class="seg" role="tablist">
+          <button id="btn-both" class="active" onclick="setView('both')">並排比較</button>
+          <button id="btn-p1" onclick="setView('p1')">單張：方案一</button>
+          <button id="btn-p2" onclick="setView('p2')">單張：方案二</button>
+        </div>
+        <button class="btn" onclick="copyLineSummary()">複製 LINE 呈報版</button>
+        <button class="btn btn-primary" onclick="window.print()">列印 / 存 PDF</button>
+      </div>
+    </header>
+
+    <!-- Direct Downloads -->
+    <div class="downloads no-print">
+      <span class="downloads-label">現成圖檔與 PDF 直接下載（適合轉傳 LINE 給長官）：</span>
+      <div class="downloads-links">
+        <a class="btn" href="./方案一_穩健聯誼手作線_三義鴨箱寶.png" download>⬇ 方案一圖卡 PNG</a>
+        <a class="btn" href="./方案二_戶外樂活鐵馬線_后豐鐵馬道.png" download>⬇ 方案二圖卡 PNG</a>
+        <a class="btn" href="./商會大湖採草莓一日遊_兩版初步規劃.pdf" download>⬇ 兩頁完整 PDF</a>
+      </div>
+    </div>
+
+    <!-- Shared Info -->
+    <section class="shared-card no-print">
+      <div class="shared-top">
+        <strong>共同活動設定（兩案一致）</strong>
+        <span>皆為各自開車・大型免費停車場優先・不含晚餐</span>
+      </div>
+      <div class="meta-grid">
+        <div class="meta-box">
+          <div class="meta-label">活動時間</div>
+          <div class="meta-val">2027/01/10（日）</div>
+          <div class="meta-sub">09:30 集合 ～ 16:30 結束</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">暫定規模</div>
+          <div class="meta-val">20 人（14 大 6 小）</div>
+          <div class="meta-sub">7 組報名・7 台車・5 親子</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">公費預算池</div>
+          <div class="meta-val">600 元／人（最多＋1 伴）</div>
+          <div class="meta-sub">現計 13 人次＝7,800 元</div>
+        </div>
+        <div class="meta-box">
+          <div class="meta-label">午餐合菜預估</div>
+          <div class="meta-val">訂 2 大桌（每桌 10 位）</div>
+          <div class="meta-sub">估 8,000–9,000 元（均 400–450）</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Two Proposals -->
+    <main id="proposals-grid" class="proposals-grid">
+      <!-- Plan 1 -->
+      <article id="card-p1" class="card p1">
+        <div class="banner p1">
+          <div class="badge-row">
+            <span class="badge">方案一・推薦首選</span>
+            <span class="date-tag">2027/01/10（日）09:30–16:30</span>
+          </div>
+          <h2 class="card-title">穩健聯誼手作線｜大湖採果 × 三義鴨箱寶</h2>
+          <p class="card-sub">主打「全室內免看天氣、免門票無消費壓力、大人好聊天＋小孩專心手作」</p>
+          <div class="tags">
+            <span class="tag">✓ 全室內不怕寒流雨天</span>
+            <span class="tag">✓ 免門票零低消</span>
+            <span class="tag">✓ 商會聯誼互動最高</span>
+            <span class="tag">✓ 5 分鐘上國 1 交流道</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="sec-title">行程時間軸</div>
+          <div class="timeline">
+            <div class="step">
+              <div class="time-pill p1">09:30–11:45<br />上午採果</div>
+              <div class="step-main">
+                <div class="step-head">滿意高架牛奶蜜草莓農場 ＋ 順遊大湖酒莊</div>
+                <div class="step-place">苗栗縣大湖鄉富興村水尾坪 63 號（高架種植・超大停車場）</div>
+                <ul class="step-list">
+                  <li>10:00 前集合入園避開台 3 線車潮；高架＋防水地墊不弄髒鞋，支援多元支付。</li>
+                  <li>採果後車程 5 分鐘至<strong>大湖酒莊</strong>短暫休息、採買伴手禮與使用洗手間。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="time-pill p1">12:00–13:45<br />團體午餐</div>
+              <div class="step-main">
+                <div class="step-head">福菜園客家菜餐廳（預訂 2 大桌合菜）</div>
+                <div class="step-place">苗栗縣大湖鄉富興村法雲寺 5-5 號（石壁溫泉山莊內・037-990413）</div>
+                <ul class="step-list">
+                  <li>超大免費停車場＋日式庭園適合拍攝商會團體大合照。</li>
+                  <li>20 人剛好分坐 <strong>2 大桌</strong>（每桌 7 大 3 小寬敞舒適），免開第 3 桌最省預算。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="time-pill p1">14:20–16:30<br />室內手作</div>
+              <div class="step-main">
+                <div class="step-head">三義鴨箱寶｜木雕彩繪手作 DIY ＋ 交流午茶</div>
+                <div class="step-place">苗栗縣三義鄉廣盛村重河路 176 號（037-872076・免費遊覽車級停車場）</div>
+                <ul class="step-list">
+                  <li>大湖出發車程約 30–35 分鐘；240 人室內彩繪教室＋戶外草坪咖啡區。</li>
+                  <li>小孩專心彩繪約 1.5 小時、大人同桌聊天交流，成品可帶回留念。</li>
+                  <li>約 16:30 各自解散，開車 5–10 分鐘即接<strong>國道 1 號三義交流道</strong>，南北返程皆順。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="budget-box">
+            <div class="budget-head">預算配置初估（公費 600 元／人，現計 13 人次＝7,800 元）</div>
+            <div class="budget-grid">
+              <div class="budget-item">
+                <div class="bi-label">上午採草莓</div>
+                <div class="bi-val">各組自採自付</div>
+                <div class="bi-sub">按斤計價最公平</div>
+              </div>
+              <div class="budget-item">
+                <div class="bi-label">中午合菜（2 桌）</div>
+                <div class="bi-val">估 8,000–9,000 元</div>
+                <div class="bi-sub">均 400–450，公費優先支應</div>
+              </div>
+              <div class="budget-item">
+                <div class="bi-label">下午三義鴨箱寶</div>
+                <div class="bi-val ok">免門票・素胚 250 起</div>
+                <div class="bi-sub">餘額可貼每組 1 份 DIY</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eval-grid">
+            <div class="eval-card eval-pro">
+              <h4>優勢評估</h4>
+              <ul>
+                <li>1 月寒流或下雨完全不受影響，免另外排雨備。</li>
+                <li>全區免門票，不參與彩繪的大人純聊天零低消。</li>
+                <li>商會聯誼與親子體驗平衡度最高，整體節奏從容。</li>
+              </ul>
+            </div>
+            <div class="eval-card eval-con">
+              <h4>執行留意事項</h4>
+              <ul>
+                <li>10 人以上須提前 1 週電話預約，假日最晚 16:00 入場。</li>
+                <li>苗 130 縣道為山路，易暈車家庭可改走台 72 接國 1 平路（約 38 分）。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Plan 2 -->
+      <article id="card-p2" class="card">
+        <div class="banner p2">
+          <div class="badge-row">
+            <span class="badge">方案二・戶外備選（含雨備）</span>
+            <span class="date-tag">2027/01/10（日）09:30–16:30</span>
+          </div>
+          <h2 class="card-title">戶外樂活鐵馬線｜大湖採果 × 后豐鐵馬道</h2>
+          <p class="card-sub">主打「親子戶外放電、不綁固定班次、順路往台中返程」（附大湖在地雨備）</p>
+          <div class="tags">
+            <span class="tag">✓ 動靜搭配親子放電</span>
+            <span class="tag">✓ 不綁固定班次</span>
+            <span class="tag">✓ 順路返台中／國 4</span>
+            <span class="tag">✓ 附巧克力雲莊雨備</span>
+          </div>
+        </div>
+
+        <div class="card-body">
+          <div class="sec-title">行程時間軸</div>
+          <div class="timeline">
+            <div class="step">
+              <div class="time-pill p2">09:30–11:45<br />上午採果</div>
+              <div class="step-main">
+                <div class="step-head">滿意高架牛奶蜜草莓農場 ＋ 順遊大湖酒莊</div>
+                <div class="step-place">苗栗縣大湖鄉富興村水尾坪 63 號（同方案一）</div>
+                <ul class="step-list">
+                  <li>10:00 前集合入園避開台 3 線車潮；高架採果、超大停車場、支援多元支付。</li>
+                  <li>採果後順遊<strong>大湖酒莊</strong>短暫休憩與採買伴手禮。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="time-pill p2">12:00–13:40<br />團體午餐</div>
+              <div class="step-main">
+                <div class="step-head">福菜園客家菜餐廳（預訂 2 大桌合菜）</div>
+                <div class="step-place">苗栗縣大湖鄉富興村法雲寺 5-5 號（石壁溫泉山莊內・037-990413）</div>
+                <ul class="step-list">
+                  <li>20 人訂 2 大桌，飯後於日式庭園拍團體大合照，預計 13:40 出發往后里。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="time-pill p2">14:30–16:30<br />鐵馬騎行</div>
+              <div class="step-main">
+                <div class="step-head">后豐鐵馬道騎行（后里馬場端）</div>
+                <div class="step-place">預約大型租車行（如鐵馬哥／隧道口等，享免費大型停車場）</div>
+                <ul class="step-list">
+                  <li>福菜園出發約 40–45 分鐘，順路往台中／國道 4 號方向返程。</li>
+                  <li>車款齊全（單車、協力車、親子電動輔助車），騎經花樑鋼橋與九號隧道。</li>
+                  <li>不綁班次，可依各家體力自由折返，約 16:30 歸還車輛解散。</li>
+                </ul>
+              </div>
+            </div>
+
+            <div class="step">
+              <div class="time-pill rain">雨天／寒流<br />在地備案</div>
+              <div class="step-main">
+                <div class="step-head">巧克力雲莊（大湖本地，距福菜園僅 5 分鐘）</div>
+                <div class="step-place">苗栗縣大湖鄉富興村水尾坪 49-2 號（037-996916・附停車場、哺乳室）</div>
+                <ul class="step-list">
+                  <li>出發前 2 日若預報降雨或寒流，改留大湖免拉車，進行室內巧克力 DIY 與午茶（門票約 200 元可折抵園內消費、110cm 以下免票；DIY 另計約 220–250 元）。</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="budget-box">
+            <div class="budget-head">預算配置初估（公費 600 元／人，現計 13 人次＝7,800 元）</div>
+            <div class="budget-grid">
+              <div class="budget-item">
+                <div class="bi-label">上午採草莓</div>
+                <div class="bi-val">各組自採自付</div>
+                <div class="bi-sub">按斤計價最公平</div>
+              </div>
+              <div class="budget-item">
+                <div class="bi-label">中午合菜（2 桌）</div>
+                <div class="bi-val">估 8,000–9,000 元</div>
+                <div class="bi-sub">均 400–450，公費優先支應</div>
+              </div>
+              <div class="budget-item">
+                <div class="bi-label">下午租車（或雨備）</div>
+                <div class="bi-val">單車 150／電動 350–500</div>
+                <div class="bi-sub">餘額貼基礎費・升級自付</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="eval-grid">
+            <div class="eval-card eval-pro">
+              <h4>優勢評估</h4>
+              <ul>
+                <li>戶外騎行開闊舒暢，特別適合體力旺盛的親子放電。</li>
+                <li>對返回台中／中南部方向的會員最順路。</li>
+                <li>不綁班次、預約大型車行 7 台車免費停放好集中。</li>
+              </ul>
+            </div>
+            <div class="eval-card eval-con">
+              <h4>執行留意事項</h4>
+              <ul>
+                <li>1 月花樑鋼橋東北季風較強，幼童須加強防風保暖。</li>
+                <li>須於出發前 2 天看預報確認是否切換至巧克力雲莊雨備。</li>
+                <li>騎乘速度不同，車隊較易拉開，大人聊天互動相對較少。</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- Decision Table & Note -->
+    <section id="decision-footer" class="footer-card">
+      <div class="footer-top">
+        <strong>長官決策快速對照</strong>
+        <span style="color: var(--muted);">拍板後隨即預訂福菜園 2 大桌與下午場地</span>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>評估維度</th>
+              <th class="p1-col">方案一｜三義鴨箱寶（推薦首選）</th>
+              <th>方案二｜后豐鐵馬道（含雨備）</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="label-col">天氣風險（1 月）</td>
+              <td style="color: var(--ok-ink); font-weight: 600;">極低（全室內空間，免雨備）</td>
+              <td style="color: var(--warn-ink); font-weight: 600;">中高（東北季風強／遇雨需切巧克力雲莊）</td>
+            </tr>
+            <tr>
+              <td class="label-col">預算友善度</td>
+              <td>免門票、無低消，最貼合每人 600 元公費</td>
+              <td>基礎單車貼合預算；電動親子車或雨備門票需略補差額</td>
+            </tr>
+            <tr>
+              <td class="label-col">商會聯誼互動</td>
+              <td>高（大人同桌聊天＋小孩專心彩繪）</td>
+              <td>中（騎車依各家體力分散，重親子放電）</td>
+            </tr>
+            <tr>
+              <td class="label-col">下午車程與返程</td>
+              <td>約 30–35 分；結束 5 分鐘上國道 1 號</td>
+              <td>約 40–45 分；順路往台中／國道 4 號</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note-box">
+        <strong>備註｜未納入「勝興舊山線鐵道自行車」之說明：</strong>
+        經評估週日勝興老街車位極少、7 台車極難集中停放；且須發車前 30–40 分鐘取票嚴格綁班次，硬性規定幼童須滿 3 歲且身高達 95 公分（不符即無法搭乘），加之距活動日不足 30 天團體同班次搶票不易，故不建議納入本次提案。
+      </div>
+    </section>
+  </div>
+
+  <div id="toast" class="toast">已複製 LINE 呈報文案！</div>
+
+  <script>
+    function setView(mode) {
+      const grid = document.getElementById('proposals-grid');
+      const c1 = document.getElementById('card-p1');
+      const c2 = document.getElementById('card-p2');
+      const footer = document.getElementById('decision-footer');
+      ['both', 'p1', 'p2'].forEach((k) => {
+        document.getElementById('btn-' + k).classList.toggle('active', k === mode);
+      });
+      if (mode === 'both') {
+        grid.classList.remove('single');
+        c1.classList.remove('hidden');
+        c2.classList.remove('hidden');
+        footer.classList.remove('hidden');
+      } else if (mode === 'p1') {
+        grid.classList.add('single');
+        c1.classList.remove('hidden');
+        c2.classList.add('hidden');
+        footer.classList.add('hidden');
+      } else {
+        grid.classList.add('single');
+        c1.classList.add('hidden');
+        c2.classList.remove('hidden');
+        footer.classList.add('hidden');
+      }
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2200);
+    }
+
+    function copyLineSummary() {
+      const text = `【商會 1/10（日）大湖採草莓一日遊｜兩版初步規劃呈核】
+
+📌 共同設定
+• 時間：2027/1/10（日）09:30–16:30（不含晚餐）
+• 規模：目前 7 組／7 台車自駕，暫計 20 人（14 大 6 小，含 5 親子）
+• 預算：會員 600 元＋可攜伴 1 位 600 元（現計 13 人次＝7,800 元；第 3 位起自費）
+• 上午＋午餐兩案一致：
+  09:30–11:45 滿意高架牛奶蜜草莓農場（大停車場＋高架）→ 順遊大湖酒莊
+  12:00–13:45 福菜園客家菜餐廳（訂 2 大桌，估 8,000–9,000 元，人均 400–450 元）
+
+━━━━━━━━━━━━━━━
+🅰️ 方案一（推薦首選）｜穩健聯誼手作線：三義鴨箱寶
+• 14:20–16:30 三義鴨箱寶木雕彩繪 DIY（車程約 30–35 分，免費大停車場）
+• 亮點：全室內 240 人教室不怕 1 月寒流下雨、免門票無低消、大人可同桌聊天交流、小孩專心手作；結束 5 分鐘上國道 1 號三義交流道。
+• 預算配合度：最高（公費扣午餐後餘額可補貼每組 1 份素胚，不做 DIY 零消費）。
+
+🅱️ 方案二（戶外備選）｜戶外樂活鐵馬線：后豐鐵馬道（附雨備）
+• 14:30–16:30 后豐鐵馬道騎行（后里馬場端，車程約 40–45 分，預約大型車行免費停車）
+• 亮點：戶外親子放電、不綁班次、順路往台中／國 4 返程。
+• 留意與雨備：1 月花樑鋼橋東北季風較強，若出發前 2 日預報下雨或寒流，改留大湖原地 5 分鐘至「巧克力雲莊」做室內巧克力 DIY（門票約 200 元可折抵）。
+
+━━━━━━━━━━━━━━━
+💡 備註（未採納勝興鐵道自行車原因）：
+週日勝興老街 7 台車極難集中停放、須提早 30–40 分鐘取票嚴格綁班次，且限制幼童須滿 3 歲並達 95 公分、距活動日不足 30 天不易搶到 20 張同班次票，故不建議納入。
+
+請長官裁示偏好【方案一】或【方案二】，定案後隨即預訂福菜園 2 桌與下午場地！`;
+
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showToast('已複製 LINE 呈報文案！')).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('已複製 LINE 呈報文案！');
+      } catch (e) {
+        showToast('請手動複製頁面文字');
+      }
+      document.body.removeChild(ta);
+    }
+  </script>
+</body>
+</html>
