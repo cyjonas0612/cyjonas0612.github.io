@@ -2375,6 +2375,8 @@
 
     <!-- LINE LIFF SDK -->
     <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
+    <!-- 3 頁電子名片 LIFF 轉發器（僅於 ?share=card 啟動，不影響個人網站與原本分享按鈕） -->
+    <script src="cards/share-card.js"></script>
 
     <!-- 互動與自動計算腳本（完整保留既有功能） -->
     <script>
@@ -2433,6 +2435,9 @@
 
         // --- 2. LIFF 初始化函數 ---
         async function initializeLiff() {
+            if (window.__LEIBO_SHARE_CARD_ACTIVE__) {
+                return;
+            }
             const liffId = "2009266406-AIRzbqhE";
             if (typeof liff === 'undefined' || !liffId || liffId === "YOUR_LIFF_ID") {
                 return;
