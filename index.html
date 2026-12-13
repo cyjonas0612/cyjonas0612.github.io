@@ -3,6 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 電子名片分享模式零閃現保護：於首幀繪製前隱藏個人網站背景 -->
+    <script>
+        if (/[?&](share=card|liff\.state=[^&]*share(%3D|=)card)/i.test(location.search)) {
+            document.documentElement.classList.add('share-card-mode');
+        }
+    </script>
+    <style>
+        html.share-card-mode, html.share-card-mode body { background: #F5F0E6 !important; overflow: hidden !important; }
+        html.share-card-mode body > *:not(#leibo-share-overlay) { display: none !important; }
+    </style>
     <title>陳晏綜｜權宇勞基顧問有限公司 — 企業勞動法令與風險管理顧問</title>
     <meta name="description" content="權宇勞基顧問有限公司 陳晏綜經理 - 勞資爭議預防、職業災害風險管理、勞動法令制度健檢、企業法遵顧問。">
     <link rel="canonical" href="https://cyjonas0612.github.io/">
