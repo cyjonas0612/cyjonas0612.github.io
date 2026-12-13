@@ -8,7 +8,7 @@
   'use strict';
 
   const LIFF_ID = '2009266406-AIRzbqhE';
-  const CARD_VERSION = '20261213';
+  const CARD_VERSION = '20261213v2';
   const BASE_URL = 'https://cyjonas0612.github.io';
   const SHARE_CARD_LIFF_URL = `https://liff.line.me/${LIFF_ID}?share=card`;
 
@@ -33,7 +33,7 @@
   function buildPosterBubble(imageFile, hotspots) {
     return {
       type: 'bubble',
-      size: 'kilo',
+      size: 'mega',
       body: {
         type: 'box',
         layout: 'vertical',
@@ -58,21 +58,21 @@
     contents: {
       type: 'carousel',
       contents: [
-        // 第 1 頁：個人形象與顧問核心
+        // 第 1 頁：個人形象、數據與核心理念
         buildPosterBubble('card-1.jpg', [
-          buildHotspot('21.8%', '56.5%', '39.5%', '7.3%', '撥打電話', 'tel:0918589592'),
-          buildHotspot('88.8%', '4.2%', '45.0%', '9.2%', '個人介紹網站', `${BASE_URL}/`),
-          buildHotspot('88.8%', '50.8%', '45.0%', '9.2%', '分享我的名片', SHARE_CARD_LIFF_URL)
+          buildHotspot('23.0%', '50.5%', '45.5%', '10.0%', '撥打電話', 'tel:0918589592'),
+          buildHotspot('87.4%', '3.5%', '45.8%', '10.6%', '個人介紹網站', `${BASE_URL}/`),
+          buildHotspot('87.4%', '50.7%', '45.8%', '10.6%', '分享我的名片', SHARE_CARD_LIFF_URL)
         ]),
-        // 第 2 頁：專業服務領域與服務產業
+        // 第 2 頁：專業服務領域
         buildPosterBubble('card-2.jpg', [
-          buildHotspot('88.8%', '4.2%', '45.0%', '9.2%', '立即預約諮詢', 'https://lin.ee/p9fFjdA'),
-          buildHotspot('88.8%', '50.8%', '45.0%', '9.2%', '分享我的名片', SHARE_CARD_LIFF_URL)
+          buildHotspot('87.4%', '3.5%', '45.8%', '10.6%', '立即預約諮詢', 'https://lin.ee/p9fFjdA'),
+          buildHotspot('87.4%', '50.7%', '45.8%', '10.6%', '分享我的名片', SHARE_CARD_LIFF_URL)
         ]),
-        // 第 3 頁：專業資歷、授課單位與磊伯勞資充電站
+        // 第 3 頁：授課經驗與磊伯勞資充電站社群
         buildPosterBubble('card-3.jpg', [
-          buildHotspot('89.2%', '4.2%', '44.8%', '8.8%', 'FB 粉專', 'https://www.facebook.com/lrstation56'),
-          buildHotspot('89.2%', '50.6%', '45.2%', '8.8%', 'Threads', 'https://www.threads.com/@lr.station')
+          buildHotspot('87.8%', '3.5%', '45.6%', '10.2%', 'FB 粉專', 'https://www.facebook.com/lrstation56'),
+          buildHotspot('87.8%', '50.5%', '46.0%', '10.2%', 'Threads', 'https://www.threads.com/@lr.station')
         ])
       ]
     }
@@ -94,8 +94,9 @@
     return;
   }
 
-  // 通知首頁略過重複 liff.init
+  // 通知首頁略過重複 liff.init，並確保零閃現樣式已套用
   window.__LEIBO_SHARE_CARD_ACTIVE__ = true;
+  document.documentElement.classList.add('share-card-mode');
 
   function createOverlay() {
     const overlay = document.createElement('div');
@@ -129,6 +130,7 @@
     const closeBtn = document.getElementById('leibo-share-close');
 
     closeBtn.addEventListener('click', () => {
+      document.documentElement.classList.remove('share-card-mode');
       overlay.remove();
       const cleanUrl = window.location.origin + window.location.pathname;
       window.history.replaceState({}, '', cleanUrl);
