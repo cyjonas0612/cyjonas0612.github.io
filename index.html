@@ -1579,6 +1579,13 @@
             white-space: nowrap;
         }
 
+        .odometer-suffix {
+            display: inline-block;
+            height: 1.2em;
+            line-height: 1.2em;
+            vertical-align: bottom;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; transition: none; }
@@ -2525,13 +2532,22 @@
             for (let n = start; n <= target; n++) {
                 const item = document.createElement('span');
                 item.className = 'odometer-item';
-                item.textContent = n + suffix;
+                item.textContent = String(n);
                 track.appendChild(item);
             }
 
             viewport.appendChild(track);
             el.textContent = '';
             el.appendChild(viewport);
+
+            if (suffix) {
+                const suffixEl = document.createElement('span');
+                suffixEl.className = 'odometer-suffix';
+                suffixEl.setAttribute('aria-hidden', 'true');
+                suffixEl.textContent = suffix;
+                el.appendChild(suffixEl);
+            }
+
             el.dataset.steps = String(totalItems - 1);
             el.dataset.totalItems = String(totalItems);
         }
