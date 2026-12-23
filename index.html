@@ -2592,15 +2592,23 @@
 
             counters.forEach(buildOdometerReel);
 
+            const delayMap = {
+                'speaker-years': 450,
+                'consulting-years': 850,
+                'company-kpi': 1250,
+                'company-count': 450
+            };
+            const getDelay = (el) => delayMap[el.id] ?? 450;
+
             if (!('IntersectionObserver' in window)) {
-                counters.forEach(el => animateCounter(el, 450));
+                counters.forEach(el => animateCounter(el, getDelay(el)));
                 return;
             }
 
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        animateCounter(entry.target, 450);
+                        animateCounter(entry.target, getDelay(entry.target));
                         obs.unobserve(entry.target);
                     }
                 });
