@@ -1542,9 +1542,21 @@
         .delay-2 { transition-delay: 0.12s; }
         .delay-3 { transition-delay: 0.18s; }
 
+        .count-num {
+            display: inline-block;
+            opacity: 0;
+            transition: opacity 0.55s ease;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .count-num.is-counting {
+            opacity: 1;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; transition: none; }
+            .count-num { opacity: 1; transition: none; }
         }
 
         /* =========================================================
@@ -1932,7 +1944,7 @@
                 <div class="kpi-grid">
                     <div class="kpi-item reveal">
                         <div class="kpi-number">
-                            <span id="speaker-years">19+</span>
+                            <span id="speaker-years" class="count-num">19+</span>
                             <span class="kpi-unit">年</span>
                         </div>
                         <div class="kpi-meta">
@@ -1942,7 +1954,7 @@
                     </div>
                     <div class="kpi-item reveal delay-1">
                         <div class="kpi-number">
-                            <span id="consulting-years">8+</span>
+                            <span id="consulting-years" class="count-num">8+</span>
                             <span class="kpi-unit">年</span>
                         </div>
                         <div class="kpi-meta">
@@ -1952,7 +1964,7 @@
                     </div>
                     <div class="kpi-item reveal delay-2">
                         <div class="kpi-number">
-                            <span id="company-kpi">70+</span>
+                            <span id="company-kpi" class="count-num">70+</span>
                             <span class="kpi-unit">間</span>
                         </div>
                         <div class="kpi-meta">
@@ -2222,7 +2234,7 @@
                             <span class="industry-name">室內設計</span>
                         </div>
                         <div class="industry-tile industry-tile-highlight">
-                            <span class="industry-highlight-num"><span id="company-count">70</span> 間以上</span>
+                            <span class="industry-highlight-num"><span id="company-count" class="count-num">70</span> 間以上</span>
                             <span class="industry-highlight-label">服務中公司行號</span>
                         </div>
                     </div>
@@ -2480,12 +2492,14 @@
 
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
                 el.textContent = target + suffix;
+                el.classList.add('is-counting');
                 return;
             }
 
             el.textContent = start + suffix;
 
             setTimeout(() => {
+                el.classList.add('is-counting');
                 const duration = 1200;
                 const startTime = performance.now();
 
@@ -2510,7 +2524,9 @@
             if (!counters.length) return;
 
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!reduceMotion) {
+            if (reduceMotion) {
+                counters.forEach(el => el.classList.add('is-counting'));
+            } else {
                 counters.forEach(el => {
                     const { target, start, suffix } = getCounterRange(el);
                     if (!Number.isNaN(target)) {
