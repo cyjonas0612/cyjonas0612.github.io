@@ -718,6 +718,7 @@
             display: flex;
             align-items: baseline;
             gap: 4px;
+            font-variant-numeric: tabular-nums;
         }
 
         .kpi-unit {
@@ -1951,7 +1952,7 @@
                     </div>
                     <div class="kpi-item reveal delay-2">
                         <div class="kpi-number">
-                            <span>70+</span>
+                            <span id="company-kpi">70+</span>
                             <span class="kpi-unit">間</span>
                         </div>
                         <div class="kpi-meta">
@@ -2221,7 +2222,7 @@
                             <span class="industry-name">室內設計</span>
                         </div>
                         <div class="industry-tile industry-tile-highlight">
-                            <span class="industry-highlight-num">70 間以上</span>
+                            <span class="industry-highlight-num"><span id="company-count">70</span> 間以上</span>
                             <span class="industry-highlight-label">服務中公司行號</span>
                         </div>
                     </div>
@@ -2427,13 +2428,32 @@
             // 講師經驗：自民國 96/5/26（西元 2007-05-26）起算
             const speakerEl = document.getElementById('speaker-years');
             if (speakerEl) {
-                speakerEl.textContent = calculateYearsSince('2007-05-26') + '+';
+                const speakerVal = calculateYearsSince('2007-05-26');
+                speakerEl.dataset.target = String(speakerVal);
+                speakerEl.dataset.suffix = '+';
+                speakerEl.textContent = speakerVal + '+';
             }
 
             // 顧問執業：自 2018-03-15 起算
             const consultingEl = document.getElementById('consulting-years');
             if (consultingEl) {
-                consultingEl.textContent = calculateYearsSince('2018-03-15') + '+';
+                const consultingVal = calculateYearsSince('2018-03-15');
+                consultingEl.dataset.target = String(consultingVal);
+                consultingEl.dataset.suffix = '+';
+                consultingEl.textContent = consultingVal + '+';
+            }
+
+            // 服務中公司行號
+            const companyKpiEl = document.getElementById('company-kpi');
+            if (companyKpiEl) {
+                companyKpiEl.dataset.target = '70';
+                companyKpiEl.dataset.suffix = '+';
+            }
+
+            const companyCountEl = document.getElementById('company-count');
+            if (companyCountEl) {
+                companyCountEl.dataset.target = '70';
+                companyCountEl.dataset.suffix = '';
             }
 
             // 版權年份自動同步
@@ -2441,6 +2461,65 @@
             if (yearEl) {
                 yearEl.textContent = Math.max(2026, new Date().getFullYear());
             }
+        }
+
+        function animateCounter(el) {
+            if (!el || el.dataset.animated === '1') return;
+            el.dataset.animated = '1';
+
+            const target = parseInt(el.dataset.target, 10);
+            const suffix = el.dataset.suffix || '';
+            if (Number.isNaN(target)) return;
+
+            if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                el.textContent = target + suffix;
+                return;
+            }
+
+            const span = Math.min(8, Math.max(4, Math.ceil(target * 0.35)));
+            const start = Math.max(0, target - span);
+            const duration = 1100;
+            const startTime = performance.now();
+
+            el.textContent = start + suffix;
+
+            function step(now) {
+                const progress = Math.min(1, (now - startTime) / duration);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                const current = Math.round(start + (target - start) * eased);
+                el.textContent = current + suffix;
+                if (progress < 1) {
+                    requestAnimationFrame(step);
+                } else {
+                    el.textContent = target + suffix;
+                }
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        function initCountUpAnimations() {
+            const counters = document.querySelectorAll('#speaker-years, #consulting-years, #company-kpi, #company-count');
+            if (!counters.length) return;
+
+            if (!('IntersectionObserver' in window)) {
+                counters.forEach(animateCounter);
+                return;
+            }
+
+            const observer = new IntersectionObserver((entries, obs) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounter(entry.target);
+                        obs.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null,
+                threshold: 0.2
+            });
+
+            counters.forEach(el => observer.observe(el));
         }
 
         // --- 2. LIFF 初始化函數 ---
@@ -2463,8 +2542,10 @@
 
         // --- 3. 一鍵分享這個網站（LINE LIFF 優先 → 系統分享 → 複製連結） ---
         async function shareBusinessCard() {
-            const speakerYears = document.getElementById('speaker-years')?.textContent || '19+';
-            const consultingYears = document.getElementById('consulting-years')?.textContent || '8+';
+            const speakerEl = document.getElementById('speaker-years');
+            const consultingEl = document.getElementById('consulting-years');
+            const speakerYears = speakerEl?.dataset.target ? speakerEl.dataset.target + '+' : (speakerEl?.textContent || '19+');
+            const consultingYears = consultingEl?.dataset.target ? consultingEl.dataset.target + '+' : (consultingEl?.textContent || '8+');
 
             if (liffReady && typeof liff !== 'undefined' && liff.isLoggedIn() && liff.isApiAvailable('shareTargetPicker')) {
                 try {
@@ -2674,6 +2755,7 @@
         // --- 7. 初始化 ---
         document.addEventListener("DOMContentLoaded", () => {
             updateDynamicNumbers();
+            initCountUpAnimations();
             initScrollAnimations();
             initNavigation();
             initializeLiff();
