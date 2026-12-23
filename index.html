@@ -1545,7 +1545,7 @@
         .count-num {
             display: inline-block;
             opacity: 0;
-            transition: opacity 0.55s ease;
+            transition: opacity 0.4s ease;
             font-variant-numeric: tabular-nums;
         }
 
@@ -2478,8 +2478,7 @@
         function getCounterRange(el) {
             const target = parseInt(el.dataset.target, 10);
             const suffix = el.dataset.suffix || '';
-            const span = Math.min(8, Math.max(4, Math.ceil(target * 0.35)));
-            const start = Math.max(0, target - span);
+            const start = Math.max(0, target - 8);
             return { target, start, suffix };
         }
 
@@ -2500,7 +2499,7 @@
 
             setTimeout(() => {
                 el.classList.add('is-counting');
-                const duration = 1200;
+                const duration = 700;
                 const startTime = performance.now();
 
                 function step(now) {
