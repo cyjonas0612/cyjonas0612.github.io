@@ -1545,18 +1545,45 @@
         .count-num {
             display: inline-block;
             opacity: 0;
-            transition: opacity 0.4s ease;
+            transition: opacity 0.28s ease-out;
             font-variant-numeric: tabular-nums;
+            vertical-align: bottom;
         }
 
         .count-num.is-counting {
             opacity: 1;
         }
 
+        .odometer-viewport {
+            display: inline-block;
+            height: 1.2em;
+            line-height: 1.2em;
+            overflow: hidden;
+            vertical-align: bottom;
+            -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+            mask-image: linear-gradient(180deg, transparent 0%, #000 14%, #000 86%, transparent 100%);
+        }
+
+        .odometer-track {
+            display: flex;
+            flex-direction: column;
+            transform: translate3d(0, 0, 0);
+            will-change: transform;
+            transition: transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .odometer-item {
+            display: block;
+            height: 1.2em;
+            line-height: 1.2em;
+            white-space: nowrap;
+        }
+
         @media (prefers-reduced-motion: reduce) {
             html { scroll-behavior: auto; }
             .reveal { opacity: 1; transform: none; transition: none; }
             .count-num { opacity: 1; transition: none; }
+            .odometer-track { transition: none; }
         }
 
         /* =========================================================
@@ -2482,11 +2509,38 @@
             return { target, start, suffix };
         }
 
-        function animateCounter(el, delayMs = 650) {
+        function buildOdometerReel(el) {
+            const { target, start, suffix } = getCounterRange(el);
+            if (Number.isNaN(target)) return;
+
+            el.setAttribute('aria-label', target + suffix);
+            const viewport = document.createElement('span');
+            viewport.className = 'odometer-viewport';
+            viewport.setAttribute('aria-hidden', 'true');
+
+            const track = document.createElement('span');
+            track.className = 'odometer-track';
+
+            const totalItems = target - start + 1;
+            for (let n = start; n <= target; n++) {
+                const item = document.createElement('span');
+                item.className = 'odometer-item';
+                item.textContent = n + suffix;
+                track.appendChild(item);
+            }
+
+            viewport.appendChild(track);
+            el.textContent = '';
+            el.appendChild(viewport);
+            el.dataset.steps = String(totalItems - 1);
+            el.dataset.totalItems = String(totalItems);
+        }
+
+        function animateCounter(el, delayMs = 450) {
             if (!el || el.dataset.animated === '1') return;
             el.dataset.animated = '1';
 
-            const { target, start, suffix } = getCounterRange(el);
+            const { target, suffix } = getCounterRange(el);
             if (Number.isNaN(target)) return;
 
             if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -2495,26 +2549,18 @@
                 return;
             }
 
-            el.textContent = start + suffix;
+            const track = el.querySelector('.odometer-track');
+            const steps = parseInt(el.dataset.steps || '0', 10);
+            const totalItems = parseInt(el.dataset.totalItems || '1', 10);
 
             setTimeout(() => {
                 el.classList.add('is-counting');
-                const duration = 700;
-                const startTime = performance.now();
-
-                function step(now) {
-                    const progress = Math.min(1, (now - startTime) / duration);
-                    const eased = 1 - Math.pow(1 - progress, 3);
-                    const current = Math.round(start + (target - start) * eased);
-                    el.textContent = current + suffix;
-                    if (progress < 1) {
-                        requestAnimationFrame(step);
-                    } else {
-                        el.textContent = target + suffix;
-                    }
+                if (track && totalItems > 1) {
+                    requestAnimationFrame(() => {
+                        const pct = (steps / totalItems) * 100;
+                        track.style.transform = `translate3d(0, -${pct}%, 0)`;
+                    });
                 }
-
-                requestAnimationFrame(step);
             }, delayMs);
         }
 
@@ -2525,30 +2571,26 @@
             const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             if (reduceMotion) {
                 counters.forEach(el => el.classList.add('is-counting'));
-            } else {
-                counters.forEach(el => {
-                    const { target, start, suffix } = getCounterRange(el);
-                    if (!Number.isNaN(target)) {
-                        el.textContent = start + suffix;
-                    }
-                });
+                return;
             }
 
+            counters.forEach(buildOdometerReel);
+
             if (!('IntersectionObserver' in window)) {
-                counters.forEach(el => animateCounter(el, 650));
+                counters.forEach(el => animateCounter(el, 450));
                 return;
             }
 
             const observer = new IntersectionObserver((entries, obs) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        animateCounter(entry.target, 650);
+                        animateCounter(entry.target, 450);
                         obs.unobserve(entry.target);
                     }
                 });
             }, {
                 root: null,
-                threshold: 0.5
+                threshold: 0.45
             });
 
             counters.forEach(el => observer.observe(el));
