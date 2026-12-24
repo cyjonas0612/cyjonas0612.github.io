@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>零基礎 LINE 3 頁電子名片製作教學｜磊伯分享（內建免寫程式產生器）</title>
+  <meta name="description" content="完全不會寫程式也能 30 分鐘做出專業 3 頁滑動式 LINE 電子名片！附 Canva 對齊底圖、零程式檔案產生器、GitHub 免費託管與 LINE LIFF 一步步中英對照圖解教學。" />
+  <link rel="canonical" href="https://cyjonas0612.github.io/card-guide/" />
+
+  <!-- Open Graph / LINE 分享預覽 -->
+  <meta property="og:type" content="article" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta property="og:site_name" content="磊伯分享｜權宇勞基顧問有限公司" />
+  <meta property="og:title" content="零基礎 LINE 3 頁電子名片製作教學（內建免寫程式產生器）" />
+  <meta property="og:description" content="完全不用懂程式、永久免費！照著 5 個步驟＋填表自動產出檔案，做出可在 LINE 一鍵轉發給好友的 3 頁滑動式電子名片。" />
+  <meta property="og:url" content="https://cyjonas0612.github.io/card-guide/" />
+  <meta property="og:image" content="https://cyjonas0612.github.io/cards/card-1.jpg" />
+
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23b01f24'/%3E%3Cpath d='M17.5 4L7.5 17.5h6.8L13 28l11.5-14h-6.8L17.5 4z' fill='%23ffffff'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700;800&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Top Navigation -->
+  <header class="site-nav">
+    <div class="container nav-inner">
+      <a class="brand-lockup" href="../" aria-label="返回陳晏綜個人介紹網站">
+        <span class="brand-mark" aria-hidden="true">磊</span>
+        <span class="brand-text">
+          <span class="brand-title">磊伯分享｜電子名片實戰手冊</span>
+          <span class="brand-sub">陳晏綜・權宇勞基顧問有限公司</span>
+        </span>
+      </a>
+
+      <nav aria-label="頁面快速導覽">
+        <ul class="nav-links">
+          <li><a href="#concepts">原理圖解</a></li>
+          <li><a href="#steps">5 步驟教學</a></li>
+          <li><a href="#generator">零程式產生器</a></li>
+          <li><a href="#faq">常見排錯</a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-progress" id="nav-progress" title="完成下方步驟可自動記錄你的製作進度">
+        <span id="nav-progress-text">進度 0 / 5</span>
+        <span class="nav-progress-bar" aria-hidden="true">
+          <span class="nav-progress-fill" id="nav-progress-fill"></span>
+        </span>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="hero-eyebrow">磊伯分享・完全零基礎適用</p>
+          <h1>不會寫程式也能做：<br />打造你的 LINE 3 頁滑動電子名片</h1>
+          <p class="hero-lead">
+            在 LINE 裡滑動 3 頁大圖、點擊圖片就能直接撥電話、看服務、加官方帳號，還能<strong>讓對方一鍵轉發給他的朋友</strong>。<br />
+            這份教學專為<strong>完全沒寫過程式、沒有技術概念的人</strong>設計——不用安裝軟體、不用月費，只要照著 5 個步驟並使用下方的<strong>零程式產生器</strong>，填完資料就能直接完成。
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#steps">從第 1 步開始跟著做</a>
+            <a class="btn btn-line" href="#generator">直接打開零程式產生器</a>
+            <a class="btn btn-ghost-dark" href="#concepts">先看 30 秒白話原理</a>
+          </div>
+
+          <div class="hero-facts">
+            <div>
+              <div class="hero-fact-num">NT$ 0</div>
+              <div class="hero-fact-label">永久免費・免綁信用卡・不扣 LINE 訊息則數</div>
+            </div>
+            <div>
+              <div class="hero-fact-num">30 分鐘</div>
+              <div class="hero-fact-label">電腦照著點完 5 步驟即可上線使用</div>
+            </div>
+            <div>
+              <div class="hero-fact-num">0 行程式</div>
+              <div class="hero-fact-label">本頁填表自動產生完整檔案，拖拉上傳即可</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Interactive LINE Showcase of Jonas's Real Card -->
+        <aside class="line-demo-shell" aria-label="磊伯電子名片成品體驗區">
+          <div class="line-demo-topbar">
+            <span class="line-demo-title">成品長這樣（左右滑動看 3 頁）</span>
+            <button type="button" class="hotspot-toggle-btn" id="hero-hotspot-toggle" aria-pressed="false">
+              顯示透明按鈕熱區
+            </button>
+          </div>
+
+          <div class="line-chat-bg">
+            <div class="line-carousel-track" id="hero-carousel">
+              <!-- Card 1 -->
+              <div class="demo-card-bubble">
+                <img src="../cards/card-1.jpg" alt="電子名片第 1 頁範例：個人形象與聯絡電話" />
+                <button type="button" class="demo-hotspot" style="top:23%;left:50.5%;width:45.5%;height:10%;" data-demo-msg="第 1 頁「撥打電話」熱區：在手機點擊會直接開啟撥號畫面（tel: 電話號碼）">撥打電話</button>
+                <button type="button" class="demo-hotspot" style="top:87.4%;left:3.5%;width:45.8%;height:10.6%;" data-demo-msg="第 1 頁「個人網站」熱區：點擊會開啟你的個人介紹網頁或連結">個人網站</button>
+                <button type="button" class="demo-hotspot is-share" style="top:87.4%;left:50.7%;width:45.8%;height:10.6%;" data-demo-msg="第 1 頁「分享名片」熱區：點擊會喚起 LINE 好友清單，把整套 3 頁名片直接轉傳給朋友！">分享名片</button>
+              </div>
+              <!-- Card 2 -->
+              <div class="demo-card-bubble">
+                <img src="../cards/card-2.jpg" alt="電子名片第 2 頁範例：專業服務領域" />
+                <button type="button" class="demo-hotspot" style="top:87.4%;left:3.5%;width:45.8%;height:10.6%;" data-demo-msg="第 2 頁「預約諮詢」熱區：點擊直接導向你的 LINE 官方帳號或預約表單">預約諮詢</button>
+                <button type="button" class="demo-hotspot is-share" style="top:87.4%;left:50.7%;width:45.8%;height:10.6%;" data-demo-msg="第 2 頁「分享名片」熱區：每一頁都能方便對方隨時轉發給需要的朋友！">分享名片</button>
+              </div>
+              <!-- Card 3 -->
+              <div class="demo-card-bubble">
+                <img src="../cards/card-3.jpg" alt="電子名片第 3 頁範例：授課經驗與社群連結" />
+                <button type="button" class="demo-hotspot" style="top:87.8%;left:3.5%;width:45.6%;height:10.2%;" data-demo-msg="第 3 頁「FB 粉專」熱區：點擊開啟 Facebook 粉專、IG 或任意社群">FB 粉專</button>
+                <button type="button" class="demo-hotspot" style="top:87.8%;left:50.5%;width:46%;height:10.2%;" data-demo-msg="第 3 頁「Threads」熱區：點擊開啟 Threads、YouTube 或 Google 商家">Threads</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-toast" id="hero-demo-toast">點一下上方卡片按鈕，或打開「顯示透明按鈕熱區」看看秘密！</div>
+          <div class="line-demo-caption">
+            <span>範例：陳晏綜｜權宇勞基顧問 v2 實機名片</span>
+            <span>← 左右滑動 →</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Section 1: 30-Second Plain Language Concepts -->
+    <section class="section" id="concepts">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Step 0・30 秒白話看懂</p>
+          <h2 class="section-title">完全不用懂專業術語，你只需要這 3 個東西</h2>
+          <p class="section-desc">
+            很多人一聽到「GitHub」、「LIFF」、「Flex」就想放棄。其實用生活中大家最熟的東西來比喻，整個原理只有 3 塊積木：
+          </p>
+        </div>
+
+        <div class="concept-grid">
+          <article class="concept-card">
+            <span class="concept-num">積木 01</span>
+            <h3>3 張名片海報圖</h3>
+            <span class="concept-metaphor">就像名片的「印刷圖檔」</span>
+            <p>
+              用 Canva 或任何製圖工具做好 3 張直式圖片（第 1 頁自我介紹、第 2 頁服務項目、第 3 頁經歷與社群），把按鈕外框直接畫在圖片上，看起來就會像設計師做的質感海報。
+            </p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-num">積木 02</span>
+            <h3>GitHub Pages 免費空間</h3>
+            <span class="concept-metaphor">就像免費的「網路展示架」</span>
+            <p>
+              LINE 要讀取你的名片圖片，圖片必須放在網路上。GitHub 是微軟旗下的免費空間，只要用瀏覽器把 3 張圖＋本頁產生的 1 個檔案拖進去，就能獲得永久免費網址。
+            </p>
+          </article>
+
+          <article class="concept-card">
+            <span class="concept-num">積木 03</span>
+            <h3>LINE LIFF 分享鑰匙</h3>
+            <span class="concept-metaphor">就像 LINE 官方的「轉發開關」</span>
+            <p>
+              到 LINE 官方後台申請一組免費的「LIFF 編號（LIFF ID）」，填進本頁產生器，點「分享名片」時就能直接叫出 LINE 好友清單，把這套 3 頁名片傳給任何人。
+            </p>
+          </article>
+        </div>
+
+        <div class="prep-box">
+          <h3>開始前的準備清單（勾起來，確認自己準備好了！）</h3>
+          <div class="prep-grid">
+            <label class="prep-item">
+              <input type="checkbox" class="prep-check" data-prep="pc" />
+              <span><strong>一台電腦</strong>（手機可看教學，但設定網站與上傳檔案用電腦最順手）</span>
+            </label>
+            <label class="prep-item">
+              <input type="checkbox" class="prep-check" data-prep="email" />
+              <span><strong>常用 Email</strong>（用來免費註冊 GitHub 帳號）</span>
+            </label>
+            <label class="prep-item">
+              <input type="checkbox" class="prep-check" data-prep="line" />
+              <span><strong>你的 LINE 帳號</strong>（登入 LINE Developers 申請免費分享鑰匙）</span>
+            </label>
+            <label class="prep-item">
+              <input type="checkbox" class="prep-check" data-prep="links" />
+              <span><strong>要放的聯絡資料</strong>（電話、LINE 官方帳號、網站、FB／IG 連結）</span>
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: 5 Foolproof Steps -->
+    <section class="section section-alt" id="steps">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Step-by-Step Guide</p>
+          <h2 class="section-title">照著這 5 步做，零程式也能一次成功</h2>
+          <p class="section-desc">
+            每完成一步就點一下右上角的「標記完成」，系統會自動記住你的進度。所有英文按鈕我們都幫你標好黑底標籤，照著畫面找同一個英文字點下去就好！
+          </p>
+        </div>
+
+        <div class="steps-stack">
+          <!-- STEP 1 -->
+          <article class="step-card" id="step-1" data-step="1">
+            <div class="step-head">
+              <div class="step-head-left">
+                <div class="step-badge">1</div>
+                <div>
+                  <div class="step-meta">第 1 步・約 10 分鐘</div>
+                  <h3>用 Canva 做好 3 張名片海報圖</h3>
+                  <p class="step-subtitle">先決定大家看到你的名片時會看到什麼畫面，並把按鈕畫在正確的位置。</p>
+                </div>
+              </div>
+              <button type="button" class="step-check-btn" data-toggle-step="1">○ 標記完成</button>
+            </div>
+
+            <div class="step-body">
+              <div class="spec-bar">
+                <div class="spec-cell">
+                  <div class="spec-label">固定畫布尺寸</div>
+                  <div class="spec-value">寬 816 × 高 1296 px</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-label">輸出檔案格式</div>
+                  <div class="spec-value">JPG（每張小於 1MB）</div>
+                </div>
+                <div class="spec-cell">
+                  <div class="spec-label">固定檔名（全小寫）</div>
+                  <div class="spec-value mono">card-1.jpg / 2 / 3</div>
+                </div>
+              </div>
+
+              <ol class="action-list">
+                <li>
+                  <span class="action-num">1</span>
+                  <div>打開免費製圖工具 <a href="https://www.canva.com/" target="_blank" rel="noopener noreferrer">Canva</a>，點右上角「建立設計」→「自訂尺寸」，輸入寬 <strong>816</strong>、高 <strong>1296</strong>（單位選 <strong>px</strong>）。</div>
+                </li>
+                <li>
+                  <span class="action-num">2</span>
+                  <div>先點下方按鈕下載 3 張<strong>「按鈕對齊導引底圖（PNG）」</strong>，上傳進 Canva 放成最底層，你就會清楚看到電話按鈕、底部左右兩顆按鈕應該畫在哪個框框裡。</div>
+                </li>
+                <li>
+                  <span class="action-num">3</span>
+                  <div>照著導引框排入你的照片、姓名職稱、服務項目、經歷與文字。<strong>小秘訣：手機螢幕較小，字級寧可大一點、留白多一點，看起來最顯質感！</strong></div>
+                </li>
+                <li>
+                  <span class="action-num">4</span>
+                  <div>排版完成後，<strong>記得把導引底圖刪掉或隱藏</strong>，按「分享」→「下載」→ 檔案類型選 <strong>JPG</strong>，把 3 張圖依序改名為 <span class="ui-term-light mono">card-1.jpg</span>、<span class="ui-term-light mono">card-2.jpg</span>、<span class="ui-term-light mono">card-3.jpg</span>（注意都是小寫英文與減號）。</div>
+                </li>
+              </ol>
+
+              <div class="template-downloads">
+                <h4>一鍵下載 Canva 按鈕對齊導引底圖（816 × 1296 px）</h4>
+                <p>這些參考圖標好了與本頁產生器 100% 吻合的按鈕位置。把圖片拖進 Canva 當描圖紙，畫完刪掉，待會按鈕完全不用調座標就會精準對齊！</p>
+                <div class="template-btn-row">
+                  <button type="button" class="btn btn-outline btn-sm" data-download-guide="1">下載第 1 頁導引圖（含電話＋2 顆底部鈕）</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-download-guide="2">下載第 2 頁導引圖（服務項目＋2 顆底部鈕）</button>
+                  <button type="button" class="btn btn-outline btn-sm" data-download-guide="3">下載第 3 頁導引圖（經歷社群＋2 顆底部鈕）</button>
+                </div>
+              </div>
+
+              <div class="callout callout-tip">
+                <strong>還沒做好圖片也想先體驗流程？</strong> 沒關係！你可以先下載上面這 3 張導引圖、改名成 <code>card-1.jpg</code>～<code>card-3.jpg</code> 跑完一次流程，等以後圖片設計好，直接拖進 GitHub 覆蓋就能無痛換新圖！
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 2 -->
+          <article class="step-card" id="step-2" data-step="2">
+            <div class="step-head">
+              <div class="step-head-left">
+                <div class="step-badge">2</div>
+                <div>
+                  <div class="step-meta">第 2 步・約 5 分鐘</div>
+                  <h3>在 GitHub 開一個免費的網路名片資料夾</h3>
+                  <p class="step-subtitle">全程用瀏覽器滑鼠點一點就好，不用下載任何工程師軟體、也不用碰黑色指令視窗。</p>
+                </div>
+              </div>
+              <button type="button" class="step-check-btn" data-toggle-step="2">○ 標記完成</button>
+            </div>
+
+            <div class="step-body">
+              <ol class="action-list">
+                <li>
+                  <span class="action-num">1</span>
+                  <div>前往 <a href="https://github.com/signup" target="_blank" rel="noopener noreferrer">GitHub 官網</a> 免費註冊帳號（若已有帳號直接登入）。記下你的<strong>英文使用者名稱（Username）</strong>，例如 <code>wangxiaoming</code>。</div>
+                </li>
+                <li>
+                  <span class="action-num">2</span>
+                  <div>登入後，點右上角的 <span class="ui-term">+</span> 圖示 → 選 <span class="ui-term">New repository</span>（建立新資料夾）。</div>
+                </li>
+                <li>
+                  <span class="action-num">3</span>
+                  <div>在 <span class="ui-term-light">Repository name</span> 填入 <span class="ui-term-light mono">my-card</span>（也可以自訂英文小寫名稱），下方權限保持勾選 <span class="ui-term-light">Public</span>（公開，免費網頁必選），最後按綠色按鈕 <span class="ui-term">Create repository</span>。</div>
+                </li>
+                <li>
+                  <span class="action-num">4</span>
+                  <div>進入新資料夾畫面後，找到藍字連結 <span class="ui-term-light">uploading an existing file</span> 點下去，把剛才準備好的 <code>card-1.jpg</code>、<code>card-2.jpg</code>、<code>card-3.jpg</code> 拖進虛線框框裡，等跑條完成後往下滑點綠色 <span class="ui-term">Commit changes</span> 儲存。</div>
+                </li>
+                <li>
+                  <span class="action-num">5</span>
+                  <div>點上方分頁 <span class="ui-term">Settings</span> → 左側選單找 <span class="ui-term">Pages</span> → 在 <span class="ui-term-light">Branch</span> 下拉選單把 <code>None</code> 改成 <span class="ui-term-light">main</span>，按旁邊的 <span class="ui-term">Save</span>！</div>
+                </li>
+                <li>
+                  <span class="action-num">6</span>
+                  <div>等約 1～2 分鐘重新整理頁面，上方會出現「Your site is live at <code>https://你的帳號.github.io/my-card/</code>」，這就是你的<strong>免費名片網址</strong>！（下方產生器填完帳號後也會自動幫你拼好）</div>
+                </li>
+              </ol>
+
+              <div class="callout">
+                <strong>為什麼這一步先只上傳 3 張圖？</strong> 因為第 4 步我們會把「LINE 分享鑰匙」填進產生器，產出你專屬的 <code>index.html</code>，到時候再拖進去放一起就大功告成了！
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 3 -->
+          <article class="step-card" id="step-3" data-step="3">
+            <div class="step-head">
+              <div class="step-head-left">
+                <div class="step-badge">3</div>
+                <div>
+                  <div class="step-meta">第 3 步・約 8 分鐘・最關鍵一步</div>
+                  <h3>到 LINE 官方後台申請免費的 LIFF 分享鑰匙</h3>
+                  <p class="step-subtitle">這把鑰匙會讓所有收到名片的人，按「分享名片」就能跳出 LINE 好友清單轉傳。</p>
+                </div>
+              </div>
+              <button type="button" class="step-check-btn" data-toggle-step="3">○ 標記完成</button>
+            </div>
+
+            <div class="step-body">
+              <ol class="action-list">
+                <li>
+                  <span class="action-num">1</span>
+                  <div>打開 <a href="https://developers.line.biz/console/" target="_blank" rel="noopener noreferrer">LINE Developers Console</a>，點選「使用 LINE 帳號登入」（用你平常的 LINE 即可，首次登入依畫面同意開發者條款即可，完全免費）。</div>
+                </li>
+                <li>
+                  <span class="action-num">2</span>
+                  <div>在左側或畫面中央點 <span class="ui-term">Create a new provider</span>（若已經有 Provider 可直接點進去用），名稱填自己的姓名或公司名（例如 <code>WangMing</code>）→ 按 <span class="ui-term">Create</span>。</div>
+                </li>
+                <li>
+                  <span class="action-num">3</span>
+                  <div>點 <span class="ui-term">Create a LINE Login channel</span>（<strong>⚠️ 千萬注意：是選藍綠色的「LINE Login」，不是「Messaging API」喔！</strong>）。</div>
+                </li>
+                <li>
+                  <span class="action-num">4</span>
+                  <div>填寫基本欄位：Channel name（如 <code>我的電子名片</code>）、Channel description（如 <code>個人電子名片分享</code>）、App types 勾選 <span class="ui-term-light">Web app</span>、填 Email，勾選同意條款後按 <span class="ui-term">Create</span>。</div>
+                </li>
+                <li>
+                  <span class="action-num">5</span>
+                  <div><strong>【新手必做！90% 的卡關都在這裡】</strong>建立完成後，看畫面標題旁邊有一個淡灰色標籤寫著 <span class="ui-term-light">Developing</span>，請<strong>直接點它一下</strong>，在跳出的視窗按 <span class="ui-term">Publish</span>，讓它變成綠色 <span class="ui-term-light">Published</span>（公開狀態），這樣朋友才用得到！</div>
+                </li>
+                <li>
+                  <span class="action-num">6</span>
+                  <div>切換到上方的 <span class="ui-term">LIFF</span> 分頁 → 點綠色 <span class="ui-term">Add</span> 按鈕，照下表逐一填寫：</div>
+                </li>
+              </ol>
+
+              <table class="kv-table" aria-label="LINE LIFF 欄位設定對照表">
+                <tbody>
+                  <tr>
+                    <th>LIFF app name</th>
+                    <td>隨意填中文即可，例如：<code>王小明電子名片</code></td>
+                  </tr>
+                  <tr>
+                    <th>Size（視窗高度）</th>
+                    <td>選 <strong>Compact</strong>（推薦，分享視窗最俐落）或 <strong>Tall</strong></td>
+                  </tr>
+                  <tr>
+                    <th>Endpoint URL<span class="must-tag">必填</span></th>
+                    <td>
+                      貼上你在第 2 步的 GitHub Pages 網址，例如：<code class="mono" id="step3-endpoint-preview">https://你的帳號.github.io/my-card/</code><br />
+                      <small style="color:var(--text-muted);">（只要在下方產生器填好你的 GitHub 帳號，這裡會即時幫你組出正確網址！）</small>
+                    </td>
+                  </tr>
+                  <tr>
+                    <th>Scopes（權限）<span class="must-tag">必勾</span></th>
+                    <td>勾選 <strong>profile</strong> 與 <strong>chat_message.write</strong>（點旁邊的 View all 若沒看到）</td>
+                  </tr>
+                  <tr>
+                    <th>Bot link feature</th>
+                    <td>保持預設 <code>Off</code> 即可</td>
+                  </tr>
+                  <tr>
+                    <th>Share target picker<span class="must-tag">一定要開</span></th>
+                    <td>往下滑找到這個開關，<strong>務必切換成 On</strong>！沒開的話就無法叫出好友清單轉傳。</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <ol class="action-list" style="margin-top:16px;">
+                <li>
+                  <span class="action-num">7</span>
+                  <div>按最下方 <span class="ui-term">Add</span> 儲存！你會看到一串像 <code>2009266406-AbCdEfGh</code> 的代碼，叫做 <strong>LIFF ID</strong>——把它複製下來，準備進第 4 步！</div>
+                </li>
+              </ol>
+
+              <div class="callout callout-warn">
+                <strong>雙重檢查 2 個最容易忘記的開關：</strong>
+                ① Channel 狀態已從 <code>Developing</code> 改成 <strong>Published</strong>；② LIFF 設定裡的 <strong>Share target picker</strong> 已打開 <strong>On</strong>。只要這兩個有開，99% 都會一次成功！
+              </div>
+            </div>
+          </article>
+
+          <!-- STEP 4 -->
+          <article class="step-card" id="step-4" data-step="4">
+            <div class="step-head">
+              <div class="step-head-left">
+                <div class="step-badge">4</div>
+                <div>
+                  <div class="step-meta">第 4 步・約 3 分鐘</div>
+                  <h3>用下方「零程式產生器」一鍵下載你的 index.html</h3>
+                  <p class="step-subtitle">把剛剛的 GitHub 帳號、LIFF ID 與你的聯絡連結填進去，點一顆按鈕就產出完整檔案。</p>
+                </div>
+              </div>
+              <button type="button" class="step-check-btn" data-toggle-step="4">○ 標記完成</button>
+            </div>
+
+            <div class="step-body">
+              <ol class="action-list">
+                <li>
+                  <span class="action-num">1</span>
+                  <div>往下滑到 <a href="#generator"><strong>零程式電子名片產生器</strong></a>，填寫你的姓名／公司、GitHub 帳號、剛複製的 <strong>LIFF ID</strong>，以及 3 頁上的按鈕連結。</div>
+                </li>
+                <li>
+                  <span class="action-num">2</span>
+                  <div>（選用但超推薦）在右側預覽區按「載入我自己的圖片預覽」，把你的 <code>card-1.jpg</code>～<code>card-3.jpg</code> 選進來，確認紅色／綠色熱區框是否剛好蓋住圖片上的按鈕（圖片只留在你的瀏覽器本機預覽，不會上傳到任何伺服器）。</div>
+                </li>
+                <li>
+                  <span class="action-num">3</span>
+                  <div>按下 <strong>「下載 index.html（上傳到 GitHub 即完成）」</strong>，電腦會下載一個名為 <code>index.html</code> 的檔案。</div>
+                </li>
+                <li>
+                  <span class="action-num">4</span>
+                  <div>回到你的 GitHub <code>my-card</code> 頁面，點右上角 <span class="ui-term">Add file</span> → <span class="ui-term">Upload files</span>，把 <code>index.html</code> 拖進去，按綠色 <span class="ui-term">Commit changes</span>，等 1 分鐘就正式上線！</div>
+                </li>
+              </ol>
+            </div>
+          </article>
+
+          <!-- STEP 5 -->
+          <article class="step-card" id="step-5" data-step="5">
+            <div class="step-head">
+              <div class="step-head-left">
+                <div class="step-badge">5</div>
+                <div>
+                  <div class="step-meta">第 5 步・約 2 分鐘・驗收上線</div>
+                  <h3>在 LINE 裡打開你的專屬連結，發出第一張電子名片！</h3>
+                  <p class="step-subtitle">以後要發名片給客戶、朋友或 BNI 夥伴，只要點一下這串連結就好。</p>
+                </div>
+              </div>
+              <button type="button" class="step-check-btn" data-toggle-step="5">○ 標記完成</button>
+            </div>
+
+            <div class="step-body">
+              <ol class="action-list">
+                <li>
+                  <span class="action-num">1</span>
+                  <div>複製你的專屬發名片連結（格式為 <code>https://liff.line.me/你的LIFF_ID</code>，下方產生器會直接幫你組好一鍵複製）。</div>
+                </li>
+                <li>
+                  <span class="action-num">2</span>
+                  <div>打開手機 LINE，把這串連結貼進<strong>「Keep 筆記」</strong>或自己開的一人群組並送出。</div>
+                </li>
+                <li>
+                  <span class="action-num">3</span>
+                  <div>點一下這串連結 → LINE 會自動跳出<strong>好友與群組選擇視窗</strong> → 先選「Keep 筆記」或家人測試送出！</div>
+                </li>
+                <li>
+                  <span class="action-num">4</span>
+                  <div>實測滑動 3 頁圖片，並逐一點擊每一顆按鈕（撥電話、個人網站、預約諮詢、分享名片、社群連結）確認都正常運作，恭喜完成！</div>
+                </li>
+              </ol>
+
+              <div class="callout callout-ok">
+                <strong>磊伯實戰推薦用法：</strong>
+                ① 把 <code>https://liff.line.me/你的LIFF_ID</code> 釘選在 LINE「Keep 筆記」最上方，見面換名片 3 秒就傳出；② 轉成 QR Code 印在簡報最後一頁或實體立牌；③ 若你有 LINE 官方帳號，也可直接把這串連結放進圖文選單裡！
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 3: Zero-Code Generator Studio -->
+    <section class="section" id="generator">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Zero-Code Studio</p>
+          <h2 class="section-title">零程式電子名片產生器</h2>
+          <p class="section-desc">
+            填寫下方表格，系統會自動防呆檢查網址與電話格式，即時產出可直接上傳 GitHub 的完整 <code>index.html</code>（附帶網頁版預覽備援，就算在 LINE 以外的瀏覽器打開也很漂亮）。
+          </p>
+        </div>
+
+        <div class="studio-shell">
+          <div class="studio-header">
+            <div>
+              <h3>填表產出你的專屬名片檔案</h3>
+              <p>所有資料僅儲存在你的電腦瀏覽器中，不會傳送到任何外部伺服器。</p>
+            </div>
+            <button type="button" class="btn btn-ghost-dark btn-sm" id="btn-reset-demo">還原預設範例資料</button>
+          </div>
+
+          <div class="studio-grid">
+            <!-- Left: Form -->
+            <div class="studio-form">
+              <!-- Block 1: Basic Info -->
+              <div class="form-group-block">
+                <div class="form-block-title">
+                  <h4>1. 基本資料與託管設定</h4>
+                  <span class="form-block-hint">自動幫你拼好 GitHub 與 LIFF 網址</span>
+                </div>
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="f-name">你的姓名</label>
+                    <input type="text" id="f-name" placeholder="例如：王小明" value="王小明" />
+                  </div>
+                  <div class="field">
+                    <label for="f-company">公司 / 品牌或職稱</label>
+                    <input type="text" id="f-company" placeholder="例如：幸福房仲顧問" value="幸福房仲顧問" />
+                  </div>
+                  <div class="field">
+                    <label for="f-gh-user">GitHub 帳號（英文小寫）</label>
+                    <input type="text" id="f-gh-user" placeholder="例如：wangxiaoming" value="yourname" />
+                    <small id="hint-gh-user">步驟 2 註冊的 GitHub Username</small>
+                  </div>
+                  <div class="field">
+                    <label for="f-gh-repo">GitHub 資料夾名稱</label>
+                    <input type="text" id="f-gh-repo" placeholder="預設：my-card" value="my-card" />
+                    <small>若你的資料夾名稱就是「帳號.github.io」，這裡留空即可</small>
+                  </div>
+                  <div class="field field-full">
+                    <label for="f-liff-id">
+                      <span>LINE LIFF ID（步驟 3 取得）</span>
+                      <span style="font-size:12px;font-weight:500;color:var(--brand-red);">上線前必填</span>
+                    </label>
+                    <input type="text" id="f-liff-id" placeholder="例如：2009266406-AbCdEfGh" value="" />
+                    <small id="hint-liff-id">格式通常是「10 位數字 - 8 位英數」。還沒申請可以先留空，申請好再貼上重新下載一次即可！</small>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Block 2: 3 Pages Hotspot Links -->
+              <div class="form-group-block">
+                <div class="form-block-title">
+                  <h4>2. 設定 3 頁的按鈕連結</h4>
+                  <span class="form-block-hint">用不到的按鈕可直接取消勾選</span>
+                </div>
+
+                <div class="page-tabs" role="tablist" aria-label="選擇要編輯的名片頁面">
+                  <button type="button" class="page-tab-btn active" role="tab" aria-selected="true" data-edit-page="1">第 1 頁（個人形象）</button>
+                  <button type="button" class="page-tab-btn" role="tab" aria-selected="false" data-edit-page="2">第 2 頁（服務項目）</button>
+                  <button type="button" class="page-tab-btn" role="tab" aria-selected="false" data-edit-page="3">第 3 頁（經歷社群）</button>
+                </div>
+
+                <div id="hotspots-editor-mount"></div>
+              </div>
+
+              <!-- Block 3: Visual Theme & Cache Version -->
+              <div class="form-group-block">
+                <div class="form-block-title">
+                  <h4>3. 分享中繼畫面風格與圖片版本號</h4>
+                  <span class="form-block-hint">換新圖時點一下刷新版本號</span>
+                </div>
+
+                <div class="field" style="margin-bottom:14px;">
+                  <label>分享等待畫面的品牌配色</label>
+                  <div class="theme-swatches" id="theme-swatches">
+                    <button type="button" class="swatch-btn active" data-theme="crimson">
+                      <span class="swatch-dot" style="background:#861418;"></span>經典酒紅（磊伯同款）
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme="navy">
+                      <span class="swatch-dot" style="background:#1b365d;"></span>商務深藍
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme="forest">
+                      <span class="swatch-dot" style="background:#1f513f;"></span>質感墨綠
+                    </button>
+                    <button type="button" class="swatch-btn" data-theme="charcoal">
+                      <span class="swatch-dot" style="background:#232629;"></span>極簡炭黑
+                    </button>
+                  </div>
+                </div>
+
+                <div class="field-grid">
+                  <div class="field">
+                    <label for="f-version">圖片快取版本號</label>
+                    <input type="text" id="f-version" value="v1" />
+                    <small>日後更換新圖片時，改這個代號（如 v2）LINE 才會立刻顯示新圖</small>
+                  </div>
+                  <div class="field" style="justify-content:flex-end;">
+                    <button type="button" class="btn btn-outline btn-sm" id="btn-bump-version" style="height:44px;">
+                      自動換成最新時間版本號
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right: Live Preview + Export -->
+            <div class="studio-preview-pane">
+              <div class="preview-card-stage">
+                <div class="preview-stage-top">
+                  <span id="preview-page-title">正在預覽：第 1 頁（含按鈕熱區）</span>
+                  <button type="button" class="hotspot-toggle-btn is-on" id="studio-hotspot-toggle" aria-pressed="true">
+                    隱藏熱區
+                  </button>
+                </div>
+
+                <div class="preview-single-wrap show-hotspots" id="studio-card-stage">
+                  <img id="studio-card-img" src="../cards/card-1.jpg" alt="名片預覽圖" />
+                  <div id="studio-hotspots-layer"></div>
+                </div>
+
+                <div class="preview-upload-bar">
+                  <label class="file-upload-label">
+                    換成我自己的第 <span id="upload-page-num">1</span> 頁圖片檢視
+                    <input type="file" id="studio-file-input" accept="image/*" />
+                  </label>
+                  <button type="button" class="hotspot-toggle-btn" id="btn-clear-custom-img" style="display:none;">
+                    恢復範例圖
+                  </button>
+                </div>
+              </div>
+
+              <!-- Auto-assembled URLs for Step 3 & Step 5 -->
+              <div class="summary-urls">
+                <div class="summary-url-row">
+                  <div class="summary-url-label">步驟 3 要貼進 LINE LIFF 的 Endpoint URL</div>
+                  <div class="summary-url-val">
+                    <code id="out-endpoint-url">https://yourname.github.io/my-card/</code>
+                    <button type="button" class="btn btn-outline btn-sm" data-copy-target="out-endpoint-url">複製</button>
+                  </div>
+                </div>
+                <div class="summary-url-row">
+                  <div class="summary-url-label">步驟 5 發名片專用的 LINE 分享連結</div>
+                  <div class="summary-url-val">
+                    <code id="out-liff-url">請先填入上方 LINE LIFF ID</code>
+                    <button type="button" class="btn btn-outline btn-sm" data-copy-target="out-liff-url">複製</button>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Primary Export CTA -->
+              <div class="export-actions">
+                <button type="button" class="btn btn-primary" id="btn-download-html">
+                  下載 index.html（直接上傳到 GitHub 即完成）
+                </button>
+                <div class="export-secondary-row">
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-copy-flex-json">
+                    複製 LINE Flex JSON
+                  </button>
+                  <button type="button" class="btn btn-outline btn-sm" id="btn-test-preview">
+                    新分頁試看網頁版
+                  </button>
+                </div>
+              </div>
+
+              <div class="export-status" id="export-status" role="status" aria-live="polite"></div>
+
+              <details class="code-preview-details">
+                <summary>進階檢視：查看自動生成的 LINE Flex JSON 結構</summary>
+                <pre class="code-preview-box mono" id="flex-json-preview"></pre>
+              </details>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 4: Troubleshooting FAQ -->
+    <section class="section section-alt" id="faq">
+      <div class="container">
+        <div class="section-header">
+          <p class="section-eyebrow">Troubleshooting FAQ</p>
+          <h2 class="section-title">新手最常卡關的 6 個問題，一次幫你解套</h2>
+          <p class="section-desc">如果實測時發現畫面怪怪的或按鈕沒反應，幾乎都在下面這 6 題裡找得到答案：</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>1. 我自己點分享正常，為什麼朋友點「分享名片」卻出現錯誤畫面？</summary>
+            <div class="faq-answer">
+              95% 是因為 LINE Developers 後台的 Channel 還停留在 <strong>Developing（開發中）</strong>！請回到 LINE Developers Console，打開你的 LINE Login Channel，點標題旁的 <code>Developing</code> 切換成綠色 <strong>Published</strong> 即可立刻解決。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>2. 點了連結沒有跳出 LINE 好友選擇器，畫面提示 Share Target Picker 失敗？</summary>
+            <div class="faq-answer">
+              請回到 LINE Developers Console 的 <strong>LIFF</strong> 分頁，點進你建立的 LIFF App 檢查兩件事：① <strong>Share target picker</strong> 必須是 <strong>On</strong>；② <strong>Scopes</strong> 必須有勾選 <strong>profile</strong> 與 <strong>chat_message.write</strong>。改完按更新後重新點一次連結即可。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>3. 我修改了名片圖片重新上傳 GitHub，為什麼 LINE 裡傳出來還是舊圖？</summary>
+            <div class="faq-answer">
+              LINE 會把抓過的圖片暫存在快取裡（CDN 快取），同一個檔名不會馬上重抓。解決方法超簡單：回到上方<strong>零程式產生器</strong>，按一下「自動換成最新時間版本號」，重新下載 <code>index.html</code> 並上傳覆蓋到 GitHub，1 分鐘後 LINE 就會強制載入最新圖片！
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>4. 圖片顯示空白破圖，或是字被切掉一點點？</summary>
+            <div class="faq-answer">
+              請檢查三個地方：① GitHub 資料夾裡的檔名是否完全符合小寫 <code>card-1.jpg</code>、<code>card-2.jpg</code>、<code>card-3.jpg</code>（不能是 <code>.JPG</code> 或 <code>.png</code>）；② 畫布比例是否為 <strong>816 × 1296 px（17:27）</strong>；③ 剛上傳完 GitHub Pages 需要約 1～2 分鐘部署才會生效。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>5. 我沒有個人網站或 Threads，那些按鈕怎麼辦？</summary>
+            <div class="faq-answer">
+              完全沒問題！每一顆按鈕都可以自由改成你的 Instagram、Google 商家、預約表單、蝦皮賣場、YouTube 或任意網址；如果某一顆按鈕真的用不到，直接在產生器裡把該按鈕的勾選取消掉，並在設計海報圖時不要畫那顆按鈕即可。
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>6. 這樣做真的完全免費嗎？以後發名片會扣 LINE 官方帳號的推播則數嗎？</summary>
+            <div class="faq-answer">
+              <strong>永久免費，而且完全不扣 LINE 官方帳號的訊息額度！</strong> 因為圖片與網頁放在 GitHub Pages 免費公開空間，轉發名片走的是使用者自己主動觸發的 LINE Login LIFF（<code>shareTargetPicker</code>），無論你或朋友轉傳幾千次都不會產生任何費用。
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <strong>磊伯分享｜陳晏綜・權宇勞基顧問有限公司</strong>
+        <p>把複雜的工具化繁為簡，讓每一位專業工作者都能輕鬆擁有高質感的 LINE 互動電子名片。</p>
+      </div>
+      <div class="footer-links">
+        <a class="btn btn-ghost-dark btn-sm" href="../">前往磊伯個人介紹網站</a>
+        <a class="btn btn-line btn-sm" href="https://liff.line.me/2009266406-AIRzbqhE?share=card" target="_blank" rel="noopener noreferrer">體驗磊伯實機電子名片</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
